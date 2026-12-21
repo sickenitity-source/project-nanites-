@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NANOFORGE | Living Swarm</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #05090e;
+  color: #dffaff;
+  font-family: "Courier New", monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, #12303a44, transparent 65%),
+    linear-gradient(#0a172044 1px, transparent 1px),
+    linear-gradient(90deg, #0a172044 1px, transparent 1px);
+  background-size: auto, 35px 35px, 35px 35px;
+}
+
+header {
+  position: relative;
+  text-align: center;
+  padding: 35px 15px 10px;
+}
+
+.logo {
+  font-size: clamp(27px, 6vw, 48px);
+  letter-spacing: 9px;
+  color: #b9f7ff;
+  text-shadow: 0 0 20px #00d9ff99;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #5b9daa;
+}
+
+.panel {
+  position: relative;
+  max-width: 1050px;
+  margin: 15px auto;
+  padding: 15px;
+}
+
+.statusbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #65aeba;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 10px 5px;
+}
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #36ffb2;
+  box-shadow: 0 0 10px #36ffb2;
+  margin-right: 8px;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: min(62vw, 510px);
+  min-height: 290px;
+  border: 1px solid #17434e;
+  border-radius: 8px;
+  background: radial-gradient(ellipse, #10232d, #05090e 75%);
+  overflow: hidden;
+  box-shadow: 0 0 35px #00bcd422, inset 0 0 50px #00bcd411;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: #31dfff;
+  border-style: solid;
+  opacity: .7;
+}
+
+.tl {top: 8px;left: 8px;border-width: 2px 0 0 2px;}
+.tr {top: 8px;right: 8px;border-width: 2px 2px 0 0;}
+.bl {bottom: 8px;left: 8px;border-width: 0 0 2px 2px;}
+.br {bottom: 8px;right: 8px;border-width: 0 2px 2px 0;}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+input {
+  flex: 1;
+  min-width: 180px;
+  padding: 16px;
+  background: #09151d;
+  border: 1px solid #1c6574;
+  color: #d9fbff;
+  outline: none;
+  font-family: inherit;
+  font-size: 15px;
+  border-radius: 4px;
+}
+
+input:focus {
+  border-color: #42eaff;
+  box-shadow: 0 0 15px #00cfff33;
+}
+
+button {
+  padding: 15px 22px;
+  border: 1px solid #26bcd2;
+  background: #0b2833;
+  color: #b9f7ff;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 1px;
+  transition: .2s;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #164655;
+  box-shadow: 0 0 18px #00cfff55;
+}
+
+.danger {
+  border-color: #a34f65;
+  color: #ffb5c6;
+  background: #27111a;
+}
+
+.info {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: #588c9b;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.examples {
+  margin-top: 25px;
+  color: #689eaa;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.examples button {
+  margin: 10px 5px 0 0;
+  padding: 8px 12px;
+  font-size: 11px;
+  border-color: #24515b;
+  background: #0a151d;
+}
+
+footer {
+  position: relative;
+  text-align: center;
+  color: #315d69;
+  font-size: 10px;
+  letter-spacing: 3px;
+  padding: 35px 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NANOFORGE</div>
+  <div class="subtitle">AUTONOMOUS PARTICLE ASSEMBLY SYSTEM</div>
+</header>
+
+<main class="panel">
+
+  <div class="statusbar">
+    <span><i class="dot"></i> SWARM ONLINE</span>
+    <span id="state">STANDBY</span>
+  </div>
+
+  <div class="stage">
+    <canvas id="screen"></canvas>
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+  </div>
+
+  <div class="controls">
+    <input
+      id="command"
+      type="text"
+      maxlength="28"
+      placeholder="Enter assembly command..."
+      autocomplete="off"
+    >
+    <button onclick="assemble()">ASSEMBLE</button>
+    <button class="danger" onclick="dissolve()">DISSOLVE</button>
+  </div>
+
+  <div class="info">
+    <span id="count">NANITES: 2400</span>
+    <span id="progress">ASSEMBLY: 0%</span>
+  </div>
+
+  <div class="examples">
+    TRY A COMMAND
+    <br>
+    <button onclick="example('NANOFORGE')">NANOFORGE</button>
+    <button onclick="example('HELLO WORLD')">HELLO WORLD</button>
+    <button onclick="example('LOVE')">LOVE</button>
+    <button onclick="example('FUTURE')">FUTURE</button>
+    <button onclick="example('SHIV')">SHIV</button>
+  </div>
+
+</main>
+
+<footer>
+  EVERY PARTICLE HAS A PURPOSE.
+  <br><br>
+  NANOFORGE SYSTEMS © 2026
+</footer>
+
+<script>
+const canvas = document.getElementById("screen");
+const ctx = canvas.getContext("2d");
+
+const input = document.getElementById("command");
+const state = document.getElementById("state");
+const progressText = document.getElementById("progress");
+
+let width, height;
+let particles = [];
+let targets = [];
+let assembling = false;
+let animationFrame = 0;
+
+const TOTAL = 2400;
+
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  const oldWidth = width || rect.width;
+  const oldHeight = height || rect.height;
+
+  width = rect.width;
+  height = rect.height;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  particles.forEach(p => {
+    p.x = p.x / oldWidth * width;
+    p.y = p.y / oldHeight * height;
+    p.tx = p.tx / oldWidth * width;
+    p.ty = p.ty / oldHeight * height;
+  });
+
+  if (assembling && targets.length) {
+    const command = input.value.trim() || "NANOFORGE";
+    makeTargets(command);
+  }
+}
+
+window.addEventListener("resize", resize);
+
+function random(min, max) {
+  return Math.random() * (max - min) + min;
+}
+
+function createParticles() {
+  particles = [];
+
+  for (let i = 0; i < TOTAL; i++) {
+    particles.push({
+      x: random(0, width),
+      y: random(0, height),
+      tx: random(0, width),
+      ty: random(0, height),
+      vx: 0,
+      vy: 0,
+      size: random(0.6, 1.9),
+      phase: random(0, Math.PI * 2),
+      brightness: random(0.4, 1)
+    });
+  }
+}
+
+function makeTargets(text) {
+  const off = document.createElement("canvas");
+  const octx = off.getContext("2d");
+
+  off.width = Math.floor(width);
+  off.height = Math.floor(height);
+
+  let fontSize = Math.min(
+    110,
+    width * 0.78 / Math.max(text.length * 0.62, 1)
+  );
+
+  fontSize = Math.max(18, fontSize);
+
+  octx.font = `bold ${fontSize}px Arial`;
+  octx.textAlign = "center";
+  octx.textBaseline = "middle";
+  octx.fillStyle = "white";
+  octx.fillText(text, width / 2, height / 2);
+
+  const data = octx.getImageData(
+    0, 0, off.width, off.height
+  ).data;
+
+  const points = [];
+  const gap = 5;
+
+  for (let y = 0; y < off.height; y += gap) {
+    for (let x = 0; x < off.width; x += gap) {
+      const index = (y * off.width + x) * 4;
+
+      if (data[index + 3] > 100) {
+        points.push({x, y});
+      }
+    }
+  }
+
+  // Distribute all nanites across the target shape.
+  targets = [];
+
+  for (let i = 0; i < TOTAL; i++) {
+    const point = points[i % points.length];
+
+    const spread = random(-1.5, 1.5);
+
+    targets.push({
+      x: point.x + spread,
+      y: point.y + spread
+    });
+  }
+
+  particles.forEach((p, i) => {
+    p.tx = targets[i].x;
+    p.ty = targets[i].y;
+  });
+}
+
+function assemble() {
+  const text = input.value.trim();
+
+  if (!text) {
+    input.focus();
+    return;
+  }
+
+  assembling = true;
+  makeTargets(text.toUpperCase());
+
+  state.textContent = "ASSEMBLING: " + text.toUpperCase();
+  document.getElementById("progress").textContent =
+    "ASSEMBLY: 0%";
+}
+
+function example(text) {
+  input.value = text;
+  assemble();
+}
+
+function dissolve() {
+  assembling = false;
+  state.textContent = "SWARM DISPERSING";
+
+  particles.forEach(p => {
+    p.tx = random(0, width);
+    p.ty = random(0, height);
+  });
+
+  input.value = "";
+}
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") assemble();
+});
+
+function animate() {
+  animationFrame++;
+
+  ctx.clearRect(0, 0, width, height);
+
+  // Subtle background glow.
+  const glow = ctx.createRadialGradient(
+    width / 2, height / 2, 5,
+    width / 2, height / 2, width * 0.6
+  );
+
+  glow.addColorStop(0, "#102b36");
+  glow.addColorStop(1, "#05090e");
+
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, width, height);
+
+  let settled = 0;
+
+  for (const p of particles) {
+
+    const dx = p.tx - p.x;
+    const dy = p.ty - p.y;
+
+    // Smooth swarm movement.
+    p.vx += dx * 0.012;
+    p.vy += dy * 0.012;
+
+    p.vx *= 0.88;
+    p.vy *= 0.88;
+
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (Math.abs(dx) < 2 && Math.abs(dy) < 2) {
+      settled++;
+    }
+
+    // Individual nanite shimmer.
+    const pulse = 0.65 +
+      Math.sin(animationFrame * 0.04 + p.phase) * 0.25;
+
+    const alpha = p.brightness * pulse;
+
+    ctx.beginPath();
+    ctx.fillStyle = `rgba(80,225,255,${alpha})`;
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = "#00dfff";
+
+    ctx.arc(
+      p.x,
+      p.y,
+      p.size,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+  }
+
+  ctx.shadowBlur = 0;
+
+  // Fine connections between nearby nanites.
+  if (assembling) {
+    ctx.strokeStyle = "rgba(40,180,210,0.10)";
+    ctx.lineWidth = 0.5;
+
+    for (let i = 0; i < particles.length; i += 5) {
+      const p = particles[i];
+
+      for (let j = i + 1; j < Math.min(i + 8, particles.length); j++) {
+        const q = particles[j];
+
+        const dx = p.x - q.x;
+        const dy = p.y - q.y;
+
+        if (dx * dx + dy * dy < 75 * 75) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  const percentage = Math.round(
+    settled / particles.length * 100
+  );
+
+  if (assembling) {
+    progressText.textContent = "ASSEMBLY: " + percentage + "%";
+
+    if (percentage > 95) {
+      state.textContent = "STRUCTURE FORMED";
+    }
+  }
+
+  requestAnimationFrame(animate);
+}
+
+resize();
+createParticles();
+animate();
+</script>
+
+</body>
+</html>
