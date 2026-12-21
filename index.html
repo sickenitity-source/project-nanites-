@@ -3,701 +3,1211 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NANOFORGE GEN 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NANOFORGE | Molecular Assembly System</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#030813;color:#eafaff;
- font-family:Arial,sans-serif;overflow:hidden
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --cyan: #51e8ff;
+  --blue: #398bff;
+  --purple: #a66bff;
+  --bg: #050811;
+  --panel: rgba(12, 21, 38, .88);
+  --border: rgba(81,232,255,.2);
+  --muted: #8194ad;
 }
-canvas{display:block}
-#ui{
- position:fixed;top:22px;left:50%;transform:translateX(-50%);
- width:min(720px,94%);text-align:center;z-index:5;
- pointer-events:none
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #eaf8ff;
+  background:
+    radial-gradient(ellipse at 50% 45%, #101c32 0%, #080d19 45%, #03050b 100%);
+  font-family: Inter, sans-serif;
 }
-h1{
- margin:0;font-size:clamp(27px,5vw,43px);
- letter-spacing:9px;color:#70e9ff;
- text-shadow:0 0 20px #009dff66
+
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
 }
-.sub{
- color:#618da7;font-size:10px;letter-spacing:4px;margin-top:8px
+
+canvas { display: block; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(3,7,15,.8), transparent 28%, transparent 72%, rgba(3,7,15,.45)),
+    linear-gradient(0deg, rgba(3,7,15,.7), transparent 35%);
 }
-.controls{
- display:flex;gap:8px;margin:22px auto 10px;
- pointer-events:auto
+
+header {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 22px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(81,232,255,.1);
+  background: rgba(3,7,15,.55);
+  backdrop-filter: blur(14px);
 }
-input,select,button{
- background:#081b2b;color:#dffaff;border:1px solid #20516c;
- border-radius:8px;padding:13px;font-size:13px
+
+.logo {
+  font-family: Orbitron, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(81,232,255,.5);
 }
-input{flex:1;min-width:0;outline:none}
-input:focus{border-color:#55dfff;box-shadow:0 0 12px #00bfff33}
-button{cursor:pointer}
-button:hover{background:#10344a}
-#build{background:#0c4158;color:#9ff3ff;padding:12px 20px}
-#message{
- min-height:18px;font-size:11px;color:#80d9f2;
- letter-spacing:2px;margin:10px
+
+.logo span {
+  display: block;
+  margin-top: 4px;
+  font-family: Inter, sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #8299b6;
+  font-weight: 500;
 }
-.bottom{
- position:fixed;bottom:18px;left:0;width:100%;
- display:flex;justify-content:center;align-items:center;
- gap:12px;flex-wrap:wrap;z-index:5;
- color:#6c9bb2;font-size:10px;letter-spacing:2px
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #9cb3c9;
 }
-.bottom>*{pointer-events:auto}
-select{padding:8px}
-#hint{
- position:fixed;bottom:65px;width:100%;text-align:center;
- font-size:10px;color:#436b82;pointer-events:none
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #45ffb0;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #45ffb0;
 }
-@media(max-width:500px){
- .controls{gap:5px}
- input{width:50%;font-size:12px}
- #build{padding:10px}
- h1{letter-spacing:5px}
+
+.panel {
+  position: fixed;
+  z-index: 4;
+  top: 112px;
+  left: 30px;
+  width: 310px;
+  max-height: calc(100vh - 140px);
+  overflow-y: auto;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 50px rgba(0,0,0,.35);
+  scrollbar-width: thin;
+  scrollbar-color: #24536a transparent;
+}
+
+.panel::-webkit-scrollbar { width: 4px; }
+.panel::-webkit-scrollbar-thumb { background: #24536a; }
+
+.eyebrow {
+  color: var(--cyan);
+  font-family: Orbitron, sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  color: #a9bdd2;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin: 17px 0 9px;
+}
+
+textarea, select, input {
+  width: 100%;
+  border: 1px solid rgba(81,232,255,.22);
+  border-radius: 7px;
+  background: rgba(2,8,18,.85);
+  color: #eaf8ff;
+  padding: 12px;
+  outline: none;
+  font: 12px Inter, sans-serif;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 83px;
+  line-height: 1.6;
+}
+
+textarea:focus, select:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 13px rgba(81,232,255,.12);
+}
+
+button {
+  border: 1px solid rgba(81,232,255,.25);
+  border-radius: 7px;
+  background: rgba(30,72,100,.25);
+  color: #ccefff;
+  padding: 10px 12px;
+  font: 600 10px Inter, sans-serif;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  border-color: var(--cyan);
+  color: white;
+  background: rgba(81,232,255,.13);
+  box-shadow: 0 0 14px rgba(81,232,255,.12);
+}
+
+button.primary {
+  width: 100%;
+  margin-top: 11px;
+  padding: 14px;
+  color: #031018;
+  border: none;
+  background: linear-gradient(100deg, #54eaff, #639aff);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+button.primary:hover {
+  color: #031018;
+  box-shadow: 0 0 25px rgba(81,232,255,.4);
+  transform: translateY(-1px);
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.example {
+  padding: 7px 9px;
+  font-size: 9px;
+  letter-spacing: .3px;
+  color: #a9c7dd;
+}
+
+.range-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #9eb2c8;
+  font-size: 10px;
+}
+
+.range-row strong {
+  color: var(--cyan);
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+}
+
+input[type=range] {
+  padding: 0;
+  height: 4px;
+  accent-color: var(--cyan);
+  border: none;
+  background: rgba(81,232,255,.15);
+  margin: 12px 0 5px;
+}
+
+select { padding: 10px; }
+
+.info {
+  border-top: 1px solid rgba(81,232,255,.12);
+  margin-top: 20px;
+  padding-top: 14px;
+  color: #6f879f;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.info strong { color: #a7dff0; }
+
+.right-info {
+  position: fixed;
+  z-index: 3;
+  right: 28px;
+  bottom: 28px;
+  text-align: right;
+  pointer-events: none;
+  color: #7e9ab5;
+  font-size: 9px;
+  line-height: 2;
+  letter-spacing: 1px;
+}
+
+.right-info strong {
+  color: var(--cyan);
+  font-family: Orbitron, sans-serif;
+}
+
+.center-label {
+  position: fixed;
+  z-index: 3;
+  top: 115px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  color: rgba(164,206,235,.65);
+  font-family: Orbitron, sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+#message {
+  margin-top: 8px;
+  min-height: 27px;
+  color: var(--cyan);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050811;
+  font-family: Orbitron, sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  transition: opacity .5s;
+}
+
+.loader-inner { text-align: center; }
+
+.loader-line {
+  width: 180px;
+  height: 2px;
+  background: rgba(81,232,255,.15);
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.loader-line::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: var(--cyan);
+  animation: loading 1.2s infinite ease-in-out;
+}
+
+@keyframes loading {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(350%); }
+}
+
+#errorBox {
+  display: none;
+  position: fixed;
+  z-index: 20;
+  inset: 20px;
+  padding: 25px;
+  background: #170a12;
+  border: 1px solid #ff5577;
+  border-radius: 10px;
+  color: #ffdce5;
+  overflow: auto;
+  font: 12px/1.7 Inter, sans-serif;
+}
+
+@media(max-width: 700px) {
+  header { padding: 16px; }
+  .logo { font-size: 16px; }
+  .panel {
+    top: 86px;
+    left: 12px;
+    width: min(310px, calc(100vw - 24px));
+    max-height: calc(100vh - 100px);
+    padding: 17px;
+  }
+  .center-label { display: none; }
+  .right-info { display: none; }
 }
 </style>
+
+<!-- Important: this import map fixes the Three.js / OrbitControls module issue. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 </head>
+
 <body>
 
-<div id="ui">
- <h1>NANOFORGE</h1>
- <div class="sub">AUTONOMOUS PARTICLE CONSTRUCTION · GEN 02</div>
- <div class="controls">
-  <input id="description"
-   placeholder="Describe anything you imagine..."
-   value="A futuristic blue sports car with glowing wheels">
-  <button id="build">BUILD</button>
- </div>
- <div id="message">SYSTEM ONLINE · READY TO CONSTRUCT</div>
+<div id="scene"></div>
+<div class="overlay"></div>
+
+<div id="loader">
+  <div class="loader-inner">
+    NANOFORGE INITIALIZING
+    <div class="loader-line"></div>
+    <small style="font-size:9px;color:#66849e">CALIBRATING PARTICLE SYSTEMS</small>
+  </div>
 </div>
 
-<div id="hint">DRAG TO ROTATE · SCROLL TO ZOOM</div>
+<div id="errorBox"></div>
 
-<div class="bottom">
- <span id="countLabel">3,000 NANITES</span>
- <select id="quality">
-  <option value="1500">1,500 · ECO</option>
-  <option value="3000" selected>3,000 · BALANCED</option>
-  <option value="4500">4,500 · HIGH</option>
- </select>
- <span id="state">STANDBY</span>
+<header>
+  <div class="logo">
+    NANO<span>FORGE // MOLECULAR ASSEMBLY SYSTEM</span>
+  </div>
+  <div class="status">
+    <span class="status-dot"></span>
+    SYSTEM ONLINE
+  </div>
+</header>
+
+<div class="center-label">3D MOLECULAR CONSTRUCTION CHAMBER</div>
+
+<section class="panel">
+  <div class="eyebrow">NANOFORGE // GEN 03</div>
+  <h1>What shall we build?</h1>
+  <div class="subtitle">
+    Describe an object. The nanite swarm will attempt to construct its shape.
+  </div>
+
+  <label for="prompt">OBJECT DESCRIPTION</label>
+  <textarea id="prompt" placeholder="Example: A futuristic blue sports car with glowing wheels...">A futuristic sports car</textarea>
+
+  <button class="primary" id="buildBtn">⚡ INITIATE ASSEMBLY</button>
+
+  <div class="button-row">
+    <button id="disperseBtn">DISPERSE SWARM</button>
+    <button id="pauseBtn">PAUSE MOTION</button>
+  </div>
+
+  <div id="message">Awaiting construction command...</div>
+
+  <label>QUICK IDEAS</label>
+  <div class="examples">
+    <button class="example" data-prompt="A futuristic sports car">SPORTS CAR</button>
+    <button class="example" data-prompt="A beautiful flower with petals">FLOWER</button>
+    <button class="example" data-prompt="A detailed rocket ship">ROCKET</button>
+    <button class="example" data-prompt="A butterfly with wide wings">BUTTERFLY</button>
+    <button class="example" data-prompt="A planet with rings">PLANET</button>
+    <button class="example" data-prompt="A futuristic robot">ROBOT</button>
+    <button class="example" data-prompt="A medieval castle">CASTLE</button>
+    <button class="example" data-prompt="A dragon">DRAGON</button>
+  </div>
+
+  <label>PARTICLE QUALITY</label>
+  <select id="quality">
+    <option value="1500">LOW // 1,500 NANITES</option>
+    <option value="2500" selected>MEDIUM // 2,500 NANITES</option>
+    <option value="3500">HIGH // 3,500 NANITES</option>
+    <option value="4500">ULTRA // 4,500 NANITES</option>
+  </select>
+
+  <label>SWARM COLOUR</label>
+  <select id="colour">
+    <option value="cyan">CYBER CYAN</option>
+    <option value="blue">ELECTRIC BLUE</option>
+    <option value="purple">NEBULA PURPLE</option>
+    <option value="green">PLASMA GREEN</option>
+    <option value="gold">SOLAR GOLD</option>
+    <option value="rainbow">SPECTRUM</option>
+  </select>
+
+  <label>ASSEMBLY SPEED</label>
+  <div class="range-row">
+    <span>STABLE</span>
+    <strong id="speedValue">1.0x</strong>
+    <span>RAPID</span>
+  </div>
+  <input id="speed" type="range" min=".4" max="2.5" value="1" step=".1">
+
+  <div class="info">
+    <strong>CONTROL:</strong> Drag to rotate the object. Scroll to zoom. <br>
+    <strong>NOTE:</strong> More particles may reduce performance on some devices.
+  </div>
+</section>
+
+<div class="right-info">
+  <div>ACTIVE PARTICLES: <strong id="particleCount">2500</strong></div>
+  <div>ENGINE: <strong>THREE.JS GPU</strong></div>
+  <div>MODE: <strong id="modeText">IDLE</strong></div>
+  <div>RENDER: <strong>REAL-TIME 3D</strong></div>
 </div>
 
 <script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-import {OrbitControls} from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-const message=document.getElementById('message');
-const description=document.getElementById('description');
-const countLabel=document.getElementById('countLabel');
-const state=document.getElementById('state');
-const quality=document.getElementById('quality');
+/* ---------------------------
+   SYSTEM SETUP
+--------------------------- */
 
-let COUNT=3000;
-let points=null;
-let geometry=null;
-let material=null;
-let currentPositions=null;
-let targetPositions=null;
-let targetColors=null;
-let animationProgress=1;
-let lastBuild=0;
+const sceneElement = document.getElementById('scene');
+const message = document.getElementById('message');
+const modeText = document.getElementById('modeText');
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color('#030813');
+let scene, camera, renderer, controls;
+let swarm, geometry, material;
+let positions, targets, colors;
+let particleCount = 2500;
+let paused = false;
+let assembling = false;
+let animationProgress = 1;
+let speed = 1;
+let currentColor = 'cyan';
+let clock = new THREE.Clock();
+let stars;
 
-const camera=new THREE.PerspectiveCamera(
- 50,innerWidth/innerHeight,.1,100
-);
-camera.position.set(0,1,9);
+const palette = {
+  cyan: new THREE.Color('#55eaff'),
+  blue: new THREE.Color('#428cff'),
+  purple: new THREE.Color('#b078ff'),
+  green: new THREE.Color('#6affb5'),
+  gold: new THREE.Color('#ffd36a')
+};
 
-const renderer=new THREE.WebGLRenderer({
- antialias:false,
- powerPreference:'high-performance',
- alpha:false
-});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.setSize(innerWidth,innerHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-document.body.appendChild(renderer.domElement);
-
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.dampingFactor=.07;
-controls.autoRotate=true;
-controls.autoRotateSpeed=.45;
-controls.enablePan=false;
-controls.minDistance=3;
-controls.maxDistance=16;
-
-scene.add(new THREE.AmbientLight(0xffffff,1));
-
-const light=new THREE.PointLight(0x50dfff,30,30);
-light.position.set(3,4,6);
-scene.add(light);
-
-// Subtle background stars
-const starPositions=new Float32Array(500*3);
-for(let i=0;i<500;i++){
- starPositions[i*3]=(Math.random()-.5)*35;
- starPositions[i*3+1]=(Math.random()-.5)*22;
- starPositions[i*3+2]=-5-Math.random()*12;
-}
-const starGeo=new THREE.BufferGeometry();
-starGeo.setAttribute('position',
- new THREE.BufferAttribute(starPositions,3));
-const stars=new THREE.Points(starGeo,
- new THREE.PointsMaterial({
-  color:0x28536d,size:.025,transparent:true,opacity:.65
- }));
-scene.add(stars);
-
-// --------------------------------------------------
-// DESCRIPTION INTERPRETER
-// --------------------------------------------------
-
-function getColor(text){
- const colors={
-  red:0xff475d,crimson:0xc92850,
-  blue:0x35bfff,cyan:0x42eaff,
-  green:0x32db92,emerald:0x13b981,
-  purple:0xa875ff,violet:0x955cff,
-  pink:0xff73bd,white:0xeafaff,
-  black:0x243548,silver:0xb9d1e0,
-  gold:0xffca65,golden:0xffc45d,
-  orange:0xff9a48,yellow:0xffdf69,
-  grey:0x899aa9,gray:0x899aa9,
-  turquoise:0x39d9cf
- };
- for(const key in colors){
-  if(new RegExp('\\b'+key+'\\b').test(text))return colors[key];
- }
- return 0x42cfff;
+function showError(error) {
+  const box = document.getElementById('errorBox');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <h2>NANOFORGE COULD NOT INITIALIZE</h2>
+    <p>The 3D engine encountered an error.</p>
+    <pre style="white-space:pre-wrap">${String(error?.stack || error)}</pre>
+    <p>Check your internet connection and make sure the browser supports WebGL.
+    If this continues, send a screenshot of this error.</p>`;
+  document.getElementById('loader').style.display = 'none';
 }
 
-function has(text,words){
- return words.some(word=>text.includes(word));
+try {
+  init();
+  animate();
+} catch (error) {
+  showError(error);
 }
 
-// --------------------------------------------------
-// 3D OBJECT BUILDER
-// Each object is assembled from geometric parts.
-// --------------------------------------------------
+function init() {
+  scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x050811, 0.025);
 
-function createBuilder(text){
- const group=new THREE.Group();
- const primary=getColor(text);
- const secondary=0x183c58;
- const accent=has(text,['glowing','neon','bright','luminous'])
-  ?0x70f5ff:0xe0f7ff;
+  camera = new THREE.PerspectiveCamera(
+    55,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    1000
+  );
+  camera.position.set(0, 1.5, 10);
 
- function add(geo,color,x,y,z,rx=0,ry=0,rz=0){
-  const mat=new THREE.MeshBasicMaterial({color});
-  const mesh=new THREE.Mesh(geo,mat);
-  mesh.position.set(x,y,z);
-  mesh.rotation.set(rx,ry,rz);
+  renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    powerPreference: 'high-performance'
+  });
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x050811, 0);
+  sceneElement.appendChild(renderer.domElement);
+
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.055;
+  controls.minDistance = 4;
+  controls.maxDistance = 20;
+  controls.target.set(0, 0, 0);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+
+  const light1 = new THREE.PointLight(0x55eaff, 35, 30);
+  light1.position.set(4, 5, 5);
+  scene.add(light1);
+
+  const light2 = new THREE.PointLight(0x7855ff, 25, 30);
+  light2.position.set(-5, -3, -4);
+  scene.add(light2);
+
+  createStars();
+  createSwarm(particleCount);
+  addGrid();
+
+  window.addEventListener('resize', onResize);
+
+  document.getElementById('loader').style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('loader').style.display = 'none';
+  }, 600);
+
+  setMessage('System ready. Enter a construction command.');
+  setMode('READY');
+}
+
+/* ---------------------------
+   BACKGROUND
+--------------------------- */
+
+function createStars() {
+  const count = 900;
+  const geo = new THREE.BufferGeometry();
+  const data = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    const radius = 25 + Math.random() * 55;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+
+    data[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+    data[i * 3 + 1] = radius * Math.cos(phi);
+    data[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
+  }
+
+  geo.setAttribute('position', new THREE.BufferAttribute(data, 3));
+
+  const mat = new THREE.PointsMaterial({
+    color: 0x6c9dc5,
+    size: 0.055,
+    transparent: true,
+    opacity: 0.65,
+    sizeAttenuation: true
+  });
+
+  stars = new THREE.Points(geo, mat);
+  scene.add(stars);
+}
+
+function addGrid() {
+  const grid = new THREE.GridHelper(24, 40, 0x16445a, 0x102236);
+  grid.position.y = -3.2;
+  grid.material.transparent = true;
+  grid.material.opacity = 0.24;
+  scene.add(grid);
+}
+
+/* ---------------------------
+   PARTICLE SYSTEM
+--------------------------- */
+
+function createSwarm(count) {
+  if (swarm) {
+    scene.remove(swarm);
+    geometry.dispose();
+    material.dispose();
+  }
+
+  particleCount = count;
+  positions = new Float32Array(count * 3);
+  targets = new Float32Array(count * 3);
+  colors = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    const r = 2 + Math.random() * 4;
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+
+    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+    positions[i * 3 + 1] = r * Math.cos(phi);
+    positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+
+    targets[i * 3] = 0;
+    targets[i * 3 + 1] = 0;
+    targets[i * 3 + 2] = 0;
+  }
+
+  geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  material = new THREE.PointsMaterial({
+    size: 0.065,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.95,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    sizeAttenuation: true
+  });
+
+  swarm = new THREE.Points(geometry, material);
+  scene.add(swarm);
+
+  updateColours();
+  document.getElementById('particleCount').textContent = count.toLocaleString();
+}
+
+function updateColours() {
+  const base = palette[currentColor] || palette.cyan;
+
+  for (let i = 0; i < particleCount; i++) {
+    let c;
+
+    if (currentColor === 'rainbow') {
+      c = new THREE.Color().setHSL(i / particleCount, 0.9, 0.65);
+    } else {
+      const variation = 0.72 + Math.random() * 0.45;
+      c = base.clone().multiplyScalar(variation);
+    }
+
+    colors[i * 3] = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
+  }
+
+  geometry.attributes.color.needsUpdate = true;
+}
+
+/* ---------------------------
+   GEOMETRY CREATION
+--------------------------- */
+
+function makeGroup() {
+  return new THREE.Group();
+}
+
+function addMesh(group, geo, x, y, z, sx=1, sy=1, sz=1, rx=0, ry=0, rz=0) {
+  const mesh = new THREE.Mesh(geo);
+  mesh.position.set(x, y, z);
+  mesh.scale.set(sx, sy, sz);
+  mesh.rotation.set(rx, ry, rz);
   group.add(mesh);
   return mesh;
- }
-
- function box(x,y,z,sx,sy,sz,color=primary){
-  return add(new THREE.BoxGeometry(sx,sy,sz),color,x,y,z);
- }
- function sphere(x,y,z,sx,sy,sz,color=primary){
-  return add(new THREE.SphereGeometry(1,14,10),
-   color,x,y,z).scale.set(sx,sy,sz);
- }
- function cylinder(x,y,z,r1,r2,height,color=primary,rz=0){
-  return add(new THREE.CylinderGeometry(r1,r2,height,12),
-   color,x,y,z,0,0,rz);
- }
- function cone(x,y,z,r,height,color=primary){
-  return add(new THREE.ConeGeometry(r,height,12),
-   color,x,y,z);
- }
- function torus(x,y,z,r,t,color=accent,rx=0,ry=0,rz=0){
-  return add(new THREE.TorusGeometry(r,t,7,28),
-   color,x,y,z,rx,ry,rz);
- }
-
- function wheel(x,y,z,r=.42){
-  cylinder(x,y,z,r,r,.22,0x101d2c,Math.PI/2);
-  torus(x,y,z+.12,r*.58,.055,accent,Math.PI/2);
- }
-
- function wing(x,y,z,size,color=primary,flip=1){
-  const g=new THREE.SphereGeometry(1,12,9);
-  const m=add(g,color,x,y,z,0,0,flip*.28);
-  m.scale.set(size,size*.48,size*.10);
- }
-
- function addCar(){
-  box(0,-.12,0,3.2,.58,1.25,primary);
-  box(-.05,.32,0,1.65,.58,1.08,primary);
-  box(-.05,.36,.05,1.42,.38,.94,0x12344d);
-  box(0,-.47,0,3.35,.12,1.05,secondary);
-  wheel(-1,-.48,.66,.43);
-  wheel(1,-.48,.66,.43);
-  wheel(-1,-.48,-.66,.43);
-  wheel(1,-.48,-.66,.43);
-  box(1.58,-.08,.15,.12,.18,.18,0xffe89a);
-  box(1.58,-.08,-.15,.12,.18,.18,0xffe89a);
-  box(-1.62,-.08,.15,.1,.18,.18,0xff536f);
-  box(-1.62,-.08,-.15,.1,.18,.18,0xff536f);
-  if(has(text,['spoiler','racing','sport']))
-   box(-1.35,.45,0,.12,.5,1.4,accent);
- }
-
- function addPlanet(){
-  sphere(0,0,0,1.35,1.35,1.35,primary);
-  torus(0,0,0,2,.10,accent,.35,0,0);
-  torus(0,0,0,2.08,.035,0xffffff,.35,0,0);
-  for(let i=0;i<9;i++){
-   sphere(Math.sin(i*2)*.9,Math.cos(i*3)*.7,
-    Math.cos(i*4)*.7,.12,.08,.1,secondary);
-  }
-  if(has(text,['moon','satellite'])){
-   sphere(2.1,1,.2,.35,.35,.35,0xb4d8e8);
-  }
- }
-
- function addRocket(){
-  cylinder(0,0,0,.48,.48,2.7,primary);
-  sphere(0,1.3,0,.48,.55,.48,accent);
-  cone(0,1.85,0,.48,.75,0xff9e63);
-  for(const side of [-1,1]){
-   const fin=add(new THREE.ConeGeometry(.5,.95,3),
-    0xff6b7c,side*.52,-.85,0,0,0,Math.PI);
-   fin.rotation.z=side*.65;
-  }
-  cone(0,-1.75,0,.34,.9,0xffb85b);
-  cylinder(0,-1.35,0,.24,.32,.25,0xff725c);
-  torus(0,.25,0,.3,.055,accent);
- }
-
- function addFlower(){
-  cylinder(0,-.9,0,.055,.075,2.2,0x32cf86);
-  for(let i=0;i<2;i++){
-   const leaf= sphere(i===0?-.3:.3,-.85+i*.4,0,
-    .42,.13,.12,0x24b979);
-   leaf.rotation.z=i===0?-.5:.5;
-  }
-  sphere(0,.45,0,.38,.38,.25,0xffd3e6);
-  for(let i=0;i<9;i++){
-   const a=i*Math.PI*2/9;
-   sphere(Math.cos(a)*.4,.45+Math.sin(a)*.4,0,
-    .27,.3,.16,primary);
-  }
-  sphere(0,.45,.1,.16,.16,.13,0xffdf78);
- }
-
- function addButterfly(){
-  sphere(0,0,0,.13,.9,.13,secondary);
-  for(const side of [-1,1]){
-   wing(side*.58,.42,0,.9,primary,side);
-   wing(side*.5,-.45,0,.64,accent,side);
-  }
-  for(const side of [-1,1]){
-   cylinder(side*.15,.95,0,.018,.018,.65,accent,side*.4);
-  }
- }
-
- function addAnimal(){
-  // Generic quadruped silhouette with head, body and legs.
-  sphere(0,0,0,1.15,.65,.48,primary);
-  sphere(1,.35,0,.42,.4,.38,primary);
-  sphere(1.35,.25,.08,.22,.18,.25,accent);
-  for(const x of [-.7,.7]){
-   for(const z of [-.28,.28]){
-    cylinder(x,-.65,z,.09,.12,.75,primary);
-   }
-  }
-  cylinder(-1.2,.15,0,.06,.06,.85,primary,0,0,-.7);
-  sphere(1.1,.48,.3,.07,.07,.06,0xffffff);
- }
-
- function addBird(){
-  sphere(0,0,0,.8,.48,.38,primary);
-  sphere(.75,.25,0,.35,.3,.3,primary);
-  cone(1.08,.18,0,.15,.45,0xffb65c);
-  for(const side of [-1,1]){
-   wing(-.1,.28,side*.45,1.1,accent,side);
-  }
-  cylinder(-.7,.05,0,.04,.04,.8,primary,0,0,1);
- }
-
- function addFish(){
-  sphere(0,0,0,1.15,.62,.42,primary);
-  const tail=add(new THREE.ConeGeometry(.55,.85,3),
-   accent,-1.2,0,0,0,0,Math.PI/2);
-  sphere(.8,.2,.37,.09,.09,.07,0xffffff);
-  sphere(.82,.2,.44,.045,.045,.04,0x06101c);
-  wing(0,-.3,.05,.48,secondary,1);
- }
-
- function addAirplane(){
-  box(0,0,0,.5,3.3,.45,primary);
-  box(0,.15,0,2.8,.16,.55,accent);
-  box(-1.3,-.02,0,.8,.12,.42,primary);
-  box(0,1.48,0,1.05,.13,.35,primary);
-  sphere(0,1.45,0,.25,.3,.25,accent);
-  box(0,-1.6,0,.75,.16,.35,primary);
- }
-
- function addHouse(){
-  box(0,-.35,0,2.1,1.7,1.5,primary);
-  cone(0,.85,0,1.6,1.15,0xff946b);
-  box(0,-.65,.77,.48,1.05,.08,secondary);
-  for(const x of [-.65,.65]){
-   box(x,-.1,.79,.42,.42,.08,accent);
-  }
- }
-
- function addTree(){
-  cylinder(0,-.8,0,.18,.27,1.8,0x96603f);
-  sphere(0,.35,0,1.05,1.05,1.05,0x35cf8a);
-  sphere(-.65,-.05,0,.72,.75,.72,0x23b978);
-  sphere(.65,-.05,0,.72,.75,.72,0x47e3a0);
-  sphere(0,.9,0,.7,.65,.7,0x68e6a8);
- }
-
- function addRobot(){
-  box(0,.5,0,1.15,1.15,.8,primary);
-  box(0,-.55,0,.9,.85,.65,secondary);
-  for(const x of [-.28,.28]){
-   sphere(x,.58,.43,.12,.13,.08,accent);
-  }
-  box(0,.13,.44,.35,.08,.08,0xffffff);
-  cylinder(-.75,-.5,0,.13,.13,.95,primary,0,0,Math.PI/2);
-  cylinder(.75,-.5,0,.13,.13,.95,primary,0,0,Math.PI/2);
-  cylinder(-.28,-1.2,0,.14,.14,.55,accent);
-  cylinder(.28,-1.2,0,.14,.14,.55,accent);
-  cylinder(0,1.25,0,.04,.04,.4,accent);
-  sphere(0,1.48,0,.1,.1,.1,0xff648f);
- }
-
- function addCastle(){
-  box(0,-.2,0,2.6,1.9,1.6,primary);
-  for(const x of [-1.1,1.1]){
-   for(const z of [-.65,.65]){
-    box(x,.4,z,.55,1.4,.55,accent);
-    cone(x,1.25,z,.4,.8,0xffa36d);
-   }
-  }
-  box(0,.45,.9,.6,.9,.2,secondary);
-  cone(0,1.15,.9,.45,.55,0xffa36d);
- }
-
- function addDragon(){
-  // Stylised fantasy creature, built from articulated-looking parts.
-  sphere(-.1,0,0,1.05,.48,.45,primary);
-  sphere(.85,.45,0,.45,.4,.4,primary);
-  cone(1.22,.38,0,.18,.38,accent);
-  sphere(1.0,.56,.3,.07,.07,.06,0xffffff);
-  for(const side of [-1,1]){
-   wing(-.2,.48,side*.4,1.25,accent,side);
-   cylinder(-.5,-.52,side*.28,.11,.12,.75,primary);
-   cone(.1,1.0,side*.15,.17,.5,accent);
-  }
-  for(let i=0;i<4;i++){
-   sphere(-1.1-i*.35,.12-i*.06,0,.35-i*.05,.22,.23,primary);
-  }
-  sphere(-1.95,-.1,0,.18,.17,.18,accent);
- }
-
- function addGeneric(){
-  // A fallback for descriptions whose object is not recognised.
-  // It still creates a 3D structure from descriptive features.
-  sphere(0,0,0,1.1,.9,.85,primary);
-  const details=Math.min(16,5+
-   (text.match(/\b(with|and|having|plus)\b/g)||[]).length*3);
-  for(let i=0;i<details;i++){
-   const a=i*2.399;
-   const y=-1.1+(i/(details-1))*2.2;
-   sphere(Math.cos(a)*1.15,y,Math.sin(a)*.9,
-    .16,.16,.16,accent);
-  }
-  if(has(text,['wing','wings'])) {
-   wing(-1,.3,0,1,accent,-1);
-   wing(1,.3,0,1,accent,1);
-  }
-  if(has(text,['ring','rings']))torus(0,0,0,1.5,.08,accent,.5);
-  if(has(text,['tail']))cylinder(-1.4,-.3,0,.08,.08,.9,accent,0,0,1);
- }
-
- // Interpret the main subject, then its descriptive details.
- if(has(text,['car','vehicle','automobile','motorcycle','bike','motorbike'])){
-  addCar();
-  if(has(text,['motorcycle','motorbike','bike'])){
-   // Adjust the car-like base into a two-wheel motorcycle profile.
-   group.scale.set(.8,.8,.8);
-  }
- }
- else if(has(text,['planet','world','saturn','moon']))addPlanet();
- else if(has(text,['rocket','spaceship','spacecraft']))addRocket();
- else if(has(text,['flower','rose','tulip']))addFlower();
- else if(has(text,['butterfly','moth']))addButterfly();
- else if(has(text,['eagle','bird','owl','falcon']))addBird();
- else if(has(text,['fish','shark','whale','dolphin']))addFish();
- else if(has(text,['airplane','aeroplane','plane','jet']))addAirplane();
- else if(has(text,['house','home','cottage']))addHouse();
- else if(has(text,['tree','oak','pine']))addTree();
- else if(has(text,['robot','android','mech']))addRobot();
- else if(has(text,['castle','fortress','palace']))addCastle();
- else if(has(text,['dragon','wyvern']))addDragon();
- else if(has(text,['dog','wolf','lion','tiger','horse','cat']))
-  addAnimal();
- else addGeneric();
-
- // Add optional descriptive decorations.
- if(has(text,['star','stars'])){
-  for(let i=0;i<7;i++){
-   sphere((Math.random()-.5)*4,
-    (Math.random()-.5)*3,-.9,.07,.07,.07,0xffffff);
-  }
- }
- if(has(text,['ring','rings']) &&
-    !has(text,['planet','saturn'])) {
-  torus(0,0,0,1.5,.07,accent,.5);
- }
- if(has(text,['antenna'])){
-  cylinder(0,1.5,0,.025,.025,.6,accent);
-  sphere(0,1.83,0,.1,.1,.1,0xff6699);
- }
-
- // Keep geometry within a reasonable visual scale.
- const box3=new THREE.Box3().setFromObject(group);
- const size=box3.getSize(new THREE.Vector3());
- const maxDim=Math.max(size.x,size.y,size.z);
- if(maxDim>4.4)group.scale.multiplyScalar(4.4/maxDim);
-
- return group;
 }
 
-// --------------------------------------------------
-// CONVERT 3D SURFACES TO NANITE TARGETS
-// --------------------------------------------------
-
-function sampleSurface(group,count){
- group.updateMatrixWorld(true);
- const triangles=[];
- let totalArea=0;
-
- group.traverse(obj=>{
-  if(!obj.isMesh)return;
-  const pos=obj.geometry.attributes.position;
-  const index=obj.geometry.index;
-  const matrix=obj.matrixWorld;
-  const color=obj.material.color.clone();
-
-  const triCount=index?index.count/3:pos.count/3;
-  for(let i=0;i<triCount;i++){
-   const ia=index?index.getX(i*3):i*3;
-   const ib=index?index.getX(i*3+1):i*3+1;
-   const ic=index?index.getX(i*3+2):i*3+2;
-
-   const a=new THREE.Vector3().fromBufferAttribute(pos,ia).applyMatrix4(matrix);
-   const b=new THREE.Vector3().fromBufferAttribute(pos,ib).applyMatrix4(matrix);
-   const c=new THREE.Vector3().fromBufferAttribute(pos,ic).applyMatrix4(matrix);
-
-   const area=b.clone().sub(a).cross(c.clone().sub(a)).length()*.5;
-   if(area<=0)continue;
-   totalArea+=area;
-   triangles.push({a,b,c,area,total:totalArea,color});
-  }
- });
-
- const result=[];
- if(!triangles.length)return result;
-
- for(let i=0;i<count;i++){
-  const r=Math.random()*totalArea;
-  let lo=0,hi=triangles.length-1;
-  while(lo<hi){
-   const mid=(lo+hi)>>1;
-   if(triangles[mid].total<r)lo=mid+1;
-   else hi=mid;
-  }
-  const t=triangles[lo];
-  let u=Math.random(),v=Math.random();
-  if(u+v>1){u=1-u;v=1-v}
-  const w=1-u-v;
-  const p=t.a.clone().multiplyScalar(w)
-   .addScaledVector(t.b,u).addScaledVector(t.c,v);
-  result.push({position:p,color:t.color});
- }
- return result;
+function box(group, x,y,z,sx,sy,sz, rx=0,ry=0,rz=0) {
+  return addMesh(group, new THREE.BoxGeometry(1,1,1), x,y,z,sx,sy,sz,rx,ry,rz);
 }
 
-// --------------------------------------------------
-// NANITE CONSTRUCTION
-// --------------------------------------------------
-
-function build(){
- const now=performance.now();
- if(now-lastBuild<500)return;
- lastBuild=now;
-
- const text=description.value.trim().toLowerCase();
- if(!text){
-  message.textContent='PLEASE DESCRIBE AN OBJECT FIRST';
-  return;
- }
-
- message.textContent='ANALYSING DESCRIPTION · GENERATING GEOMETRY';
- state.textContent='PROCESSING';
-
- const group=createBuilder(text);
- const samples=sampleSurface(group,COUNT);
-
- group.traverse(obj=>{
-  if(obj.isMesh){
-   obj.geometry.dispose();
-   obj.material.dispose();
-  }
- });
-
- if(!samples.length){
-  message.textContent='GEOMETRY GENERATION FAILED';
-  return;
- }
-
- const newTargets=new Float32Array(COUNT*3);
- const newColors=new Float32Array(COUNT*3);
- const oldPositions=currentPositions||new Float32Array(COUNT*3);
-
- for(let i=0;i<COUNT;i++){
-  const sample=samples[i];
-  const p=sample.position;
-  const c=sample.color;
-
-  newTargets[i*3]=p.x;
-  newTargets[i*3+1]=p.y;
-  newTargets[i*3+2]=p.z;
-
-  newColors[i*3]=c.r;
-  newColors[i*3+1]=c.g;
-  newColors[i*3+2]=c.b;
-
-  if(!currentPositions){
-   oldPositions[i*3]=(Math.random()-.5)*9;
-   oldPositions[i*3+1]=(Math.random()-.5)*7;
-   oldPositions[i*3+2]=(Math.random()-.5)*7;
-  }
- }
-
- if(points){
-  scene.remove(points);
-  geometry.dispose();
-  material.dispose();
- }
-
- geometry=new THREE.BufferGeometry();
- geometry.setAttribute('position',
-  new THREE.BufferAttribute(oldPositions.slice(),3));
- geometry.setAttribute('color',
-  new THREE.BufferAttribute(newColors,3));
-
- material=new THREE.PointsMaterial({
-  size:.035,
-  vertexColors:true,
-  transparent:true,
-  opacity:.95,
-  sizeAttenuation:true,
-  depthWrite:false
- });
-
- points=new THREE.Points(geometry,material);
- scene.add(points);
-
- currentPositions=oldPositions.slice();
- targetPositions=newTargets;
- targetColors=newColors;
- animationProgress=0;
-
- countLabel.textContent=COUNT.toLocaleString()+' NANITES';
- message.textContent='ASSEMBLING · '+text.toUpperCase();
- state.textContent='ASSEMBLING';
- controls.autoRotate=true;
+function sphere(group, x,y,z,sx,sy,sz) {
+  return addMesh(group, new THREE.SphereGeometry(1,16,12), x,y,z,sx,sy,sz);
 }
 
-// --------------------------------------------------
-// ANIMATION LOOP
-// --------------------------------------------------
-
-const clock=new THREE.Clock();
-let frame=0;
-
-function animate(){
- requestAnimationFrame(animate);
- const dt=Math.min(clock.getDelta(),.04);
-
- if(points && animationProgress<1){
-  animationProgress=Math.min(1,animationProgress+dt*.8);
-  const ease=animationProgress*animationProgress*
-   (3-2*animationProgress);
-
-  const attr=geometry.attributes.position;
-  const arr=attr.array;
-
-  for(let i=0;i<COUNT;i++){
-   const k=i*3;
-   arr[k]=currentPositions[k]+
-    (targetPositions[k]-currentPositions[k])*ease;
-   arr[k+1]=currentPositions[k+1]+
-    (targetPositions[k+1]-currentPositions[k+1])*ease;
-   arr[k+2]=currentPositions[k+2]+
-    (targetPositions[k+2]-currentPositions[k+2])*ease;
-  }
-  attr.needsUpdate=true;
-
-  if(animationProgress>=1){
-   currentPositions=targetPositions.slice();
-   state.textContent='FORMATION COMPLETE';
-  }
- }
-
- if(points && animationProgress>=1){
-  // Very subtle breathing movement.
-  points.rotation.y+=dt*.025;
- }
-
- controls.update();
- renderer.render(scene,camera);
+function cylinder(group,x,y,z,r1,r2,h,rx=0,ry=0,rz=0) {
+  return addMesh(group,new THREE.CylinderGeometry(r1,r2,h,16),x,y,z,1,1,1,rx,ry,rz);
 }
-animate();
 
-// --------------------------------------------------
-// USER INTERFACE
-// --------------------------------------------------
+function torus(group,x,y,z,r,tube,rx=0,ry=0,rz=0) {
+  return addMesh(group,new THREE.TorusGeometry(r,tube,8,40),x,y,z,1,1,1,rx,ry,rz);
+}
 
-document.getElementById('build').addEventListener('click',build);
-description.addEventListener('keydown',e=>{
- if(e.key==='Enter')build();
+function tube(group, points, radius=0.07) {
+  const curve = new THREE.CatmullRomCurve3(
+    points.map(p => new THREE.Vector3(p[0],p[1],p[2]))
+  );
+  const geo = new THREE.TubeGeometry(curve, 40, radius, 8, false);
+  group.add(new THREE.Mesh(geo));
+}
+
+function makeCar(group) {
+  box(group,0,0,0,3.5,.65,1.4);
+  box(group,-.2,.55,0,1.8,.65,1.15);
+  box(group,-.2,.62,0,1.3,.43,1.18);
+  box(group,1.4,-.15,0,.25,.18,1.42);
+  box(group,-1.6,-.1,0,.25,.18,1.42);
+
+  for (const x of [-1.15,1.15]) {
+    for (const z of [-.76,.76]) {
+      torus(group,x,-.45,z,.34,.1,Math.PI/2,0,0);
+    }
+  }
+
+  for (const z of [-.72,.72]) {
+    box(group,1.72,.1,z,.2,.16,.08);
+  }
+}
+
+function makeRocket(group) {
+  cylinder(group,0,-.4,0,.55,.55,2.2);
+  const cone = new THREE.ConeGeometry(.55,.9,24);
+  addMesh(group,cone,0,1.15,0);
+  cylinder(group,0,-1.3,0,.3,.55,.6);
+
+  for (let i=0;i<3;i++) {
+    const angle = i*Math.PI*2/3;
+    const fin = box(group,
+      Math.cos(angle)*.55,-.85,Math.sin(angle)*.55,
+      .75,.12,.15,0,-angle,0);
+  }
+
+  cylinder(group,0,-1.85,0,.2,.35,.6);
+}
+
+function makeFlower(group) {
+  cylinder(group,0,-.8,0,.07,.07,1.8);
+  sphere(group,0,.1,0,.2,.2,.2);
+
+  for(let i=0;i<10;i++) {
+    const a=i*Math.PI*2/10;
+    sphere(group,Math.cos(a)*.48,.15,Math.sin(a)*.48,.48,.16,.27);
+  }
+
+  sphere(group,0,.22,0,.22,.22,.22);
+
+  const leaf1 = sphere(group,-.38,-.55,0,.5,.12,.2);
+  leaf1.rotation.z=-.4;
+  const leaf2 = sphere(group,.38,-.9,0,.5,.12,.2);
+  leaf2.rotation.z=.4;
+}
+
+function makeButterfly(group) {
+  sphere(group,0,0,0,.12,.85,.12);
+
+  for (const side of [-1,1]) {
+    const upper = sphere(group,side*.75,.4,0,.85,.65,.12);
+    upper.rotation.z=side*.35;
+
+    const lower = sphere(group,side*.7,-.45,0,.65,.48,.12);
+    lower.rotation.z=-side*.3;
+  }
+
+  tube(group,[[0,.6,0],[-.15,1,0],[-.35,1.25,0]],.025);
+  tube(group,[[0,.6,0],[.15,1,0],[.35,1.25,0]],.025);
+}
+
+function makePlanet(group) {
+  sphere(group,0,0,0,1.25,1.25,1.25);
+  const ring = torus(group,0,0,0,1.8,.09,.65,0,0);
+  ring.scale.set(1,1,.55);
+  torus(group,0,0,0,1.45,.035,.65,0,0);
+}
+
+function makeFish(group) {
+  sphere(group,0,0,0,1.1,.58,.48);
+
+  const tail = new THREE.ConeGeometry(.55,.85,3);
+  addMesh(group,tail,-1.35,0,0,1,1,.8,0,0,Math.PI/2);
+
+  const fin = new THREE.ConeGeometry(.35,.6,3);
+  addMesh(group,fin,0,.55,0,1,1,.6,0,0,Math.PI);
+  addMesh(group,fin,0,-.55,0,1,1,.6,0,0,0);
+
+  sphere(group,.75,.12,.39,.09,.09,.09);
+}
+
+function makeBird(group) {
+  sphere(group,0,0,0,.75,.4,.35);
+  sphere(group,.65,.35,0,.35,.35,.35);
+  const beak = new THREE.ConeGeometry(.16,.45,8);
+  addMesh(group,beak,1,.35,0,1,1,1,0,0,-Math.PI/2);
+
+  for (const side of [-1,1]) {
+    const wing = sphere(group,-.1,.2,side*.65,.85,.12,.55);
+    wing.rotation.z=side*.18;
+  }
+
+  tube(group,[[0,-.25,0],[-.15,-.7,0]],.035);
+  tube(group,[[.2,-.25,0],[.35,-.7,0]],.035);
+}
+
+function makeAirplane(group) {
+  box(group,0,0,0,3.3,.22,.3);
+  box(group,-.1,.05,0,.9,.3,.3);
+
+  box(group,0,.1,0,1.5,.1,3.2);
+  box(group,-1.35,.05,0,.65,.1,1.2);
+  box(group,-1.45,.45,0,.45,.9,.12);
+  sphere(group,1.45,0,0,.45,.14,.14);
+}
+
+function makeHouse(group) {
+  box(group,0,-.45,0,2.4,1.7,1.8);
+
+  const roof = new THREE.ConeGeometry(1.8,1.4,4);
+  addMesh(group,roof,0,.9,0,1,1,.8,0,Math.PI/4,0);
+
+  box(group,0,-.7,.93,.55,.9,.08);
+  box(group,-.7,-.2,.93,.38,.4,.08);
+  box(group,.7,-.2,.93,.38,.4,.08);
+}
+
+function makeTree(group) {
+  cylinder(group,0,-.7,0,.22,.3,1.7);
+
+  sphere(group,0,.5,0,.9,1.1,.9);
+  sphere(group,-.55,.15,.05,.65,.7,.65);
+  sphere(group,.55,.15,-.05,.65,.7,.65);
+  sphere(group,0,1.1,0,.65,.75,.65);
+}
+
+function makeRobot(group) {
+  box(group,0,.5,0,1.1,1.05,.8);
+  box(group,0,1.35,0,.8,.65,.7);
+  sphere(group,-.2,1.4,.36,.09,.09,.06);
+  sphere(group,.2,1.4,.36,.09,.09,.06);
+  box(group,0,.15,0,.55,.25,.55);
+
+  for(const side of [-1,1]) {
+    box(group,side*.85,.5,0,.3,.9,.35);
+    box(group,side*.28,-.55,0,.3,.8,.35);
+    box(group,side*.28,-1.05,0,.5,.2,.5);
+  }
+}
+
+function makeCastle(group) {
+  box(group,0,-.5,0,2.5,1.8,1.6);
+
+  for(const x of [-1.15,1.15]) {
+    for(const z of [-.7,.7]) {
+      box(group,x,.25,z,.55,2,.55);
+      const roof = new THREE.ConeGeometry(.42,.85,4);
+      addMesh(group,roof,x,1.65,z,1,1,1,0,Math.PI/4,0);
+    }
+  }
+
+  box(group,0,-.75,.83,.6,1.1,.1);
+}
+
+function makeDragon(group) {
+  sphere(group,0,0,0,.9,.5,.45);
+  sphere(group,.8,.15,0,.42,.35,.35);
+  sphere(group,1.15,.2,0,.25,.12,.2);
+
+  tube(group,[[.5,-.15,0],[.1,-.5,0],[-.5,-.55,0],[-1,-.2,0]],.13);
+  tube(group,[[-1,-.2,0],[-1.4,.1,0]],.07);
+
+  for(const side of [-1,1]) {
+    const wing = sphere(group,-.2,.55,side*.55,.85,.12,.55);
+    wing.rotation.z=side*.35;
+    tube(group,[[-.2,.55,side*.4],[-.8,1.3,side*.7],[-1.1,.65,side*.7]],.045);
+  }
+
+  for(const x of [-.45,.45]) {
+    tube(group,[[x,-.25,0],[x,-.8,0],[x+.1,-1,0]],.09);
+  }
+}
+
+function makeGeneric(group) {
+  sphere(group,0,0,0,1.1,1.1,1.1);
+  torus(group,0,0,0,1.45,.08,.8,.3,.2);
+  torus(group,0,0,0,.9,.06,.3,.8,.2);
+
+  for(let i=0;i<8;i++) {
+    const a=i*Math.PI/4;
+    sphere(group,Math.cos(a)*1.5,Math.sin(a)*1.5,0,.18,.18,.18);
+  }
+}
+
+function interpretPrompt(prompt) {
+  const p = prompt.toLowerCase();
+
+  if (p.includes('car') || p.includes('vehicle') || p.includes('automobile')) return ['car',makeCar];
+  if (p.includes('rocket') || p.includes('spaceship') || p.includes('space ship')) return ['rocket',makeRocket];
+  if (p.includes('flower') || p.includes('rose') || p.includes('tulip')) return ['flower',makeFlower];
+  if (p.includes('butterfly')) return ['butterfly',makeButterfly];
+  if (p.includes('planet') || p.includes('saturn') || p.includes('world')) return ['planet',makePlanet];
+  if (p.includes('fish') || p.includes('shark') || p.includes('whale')) return ['fish',makeFish];
+  if (p.includes('bird') || p.includes('eagle') || p.includes('phoenix')) return ['bird',makeBird];
+  if (p.includes('airplane') || p.includes('plane') || p.includes('jet')) return ['airplane',makeAirplane];
+  if (p.includes('house') || p.includes('home') || p.includes('cabin')) return ['house',makeHouse];
+  if (p.includes('tree') || p.includes('forest')) return ['tree',makeTree];
+  if (p.includes('robot') || p.includes('android')) return ['robot',makeRobot];
+  if (p.includes('castle') || p.includes('fortress')) return ['castle',makeCastle];
+  if (p.includes('dragon')) return ['dragon',makeDragon];
+
+  return ['abstract form',makeGeneric];
+}
+
+/* ---------------------------
+   SURFACE SAMPLING
+--------------------------- */
+
+function collectTriangles(group) {
+  group.updateMatrixWorld(true);
+  const triangles = [];
+  let totalArea = 0;
+
+  group.traverse(obj => {
+    if (!obj.isMesh) return;
+
+    const geo = obj.geometry;
+    const pos = geo.attributes.position;
+    const index = geo.index;
+    const matrix = obj.matrixWorld;
+
+    const a = new THREE.Vector3();
+    const b = new THREE.Vector3();
+    const c = new THREE.Vector3();
+
+    const triangleCount = index ? index.count / 3 : pos.count / 3;
+
+    for(let i=0;i<triangleCount;i++) {
+      const ia = index ? index.getX(i*3) : i*3;
+      const ib = index ? index.getX(i*3+1) : i*3+1;
+      const ic = index ? index.getX(i*3+2) : i*3+2;
+
+      a.fromBufferAttribute(pos,ia).applyMatrix4(matrix);
+      b.fromBufferAttribute(pos,ib).applyMatrix4(matrix);
+      c.fromBufferAttribute(pos,ic).applyMatrix4(matrix);
+
+      const area = b.clone().sub(a).cross(c.clone().sub(a)).length() * .5;
+      if(area < 0.000001) continue;
+
+      totalArea += area;
+      triangles.push({
+        a:a.clone(),
+        b:b.clone(),
+        c:c.clone(),
+        cumulative:totalArea
+      });
+    }
+  });
+
+  return {triangles,totalArea};
+}
+
+function sampleShape(group, count) {
+  const {triangles,totalArea} = collectTriangles(group);
+  const output = new Float32Array(count * 3);
+
+  if(!triangles.length || totalArea === 0) {
+    return output;
+  }
+
+  for(let i=0;i<count;i++) {
+    const r = Math.random() * totalArea;
+
+    let low=0, high=triangles.length-1;
+    while(low < high) {
+      const mid=(low+high)>>1;
+      if(triangles[mid].cumulative < r) low=mid+1;
+      else high=mid;
+    }
+
+    const tri=triangles[low];
+    const u=Math.random();
+    const v=Math.random();
+    const root=Math.sqrt(u);
+
+    const w1=1-root;
+    const w2=root*(1-v);
+    const w3=root*v;
+
+    const point = tri.a.clone().multiplyScalar(w1)
+      .add(tri.b.clone().multiplyScalar(w2))
+      .add(tri.c.clone().multiplyScalar(w3));
+
+    output[i*3]=point.x;
+    output[i*3+1]=point.y;
+    output[i*3+2]=point.z;
+  }
+
+  return output;
+}
+
+/* ---------------------------
+   BUILD AND ANIMATION
+--------------------------- */
+
+function build() {
+  const prompt = document.getElementById('prompt').value.trim();
+
+  if(!prompt) {
+    setMessage('Enter an object description first.');
+    return;
+  }
+
+  const [name, builder] = interpretPrompt(prompt);
+  const group = makeGroup();
+
+  builder(group);
+
+  const sampled = sampleShape(group,particleCount);
+
+  group.clear();
+  const center = new THREE.Box3();
+  const tempGroup = makeGroup();
+  builder(tempGroup);
+  tempGroup.updateMatrixWorld(true);
+  center.setFromObject(tempGroup);
+
+  const size = center.getSize(new THREE.Vector3());
+  const maxDim = Math.max(size.x,size.y,size.z) || 1;
+  const scale = 4.2 / maxDim;
+
+  const centerPoint = center.getCenter(new THREE.Vector3());
+
+  for(let i=0;i<particleCount;i++) {
+    targets[i*3]=(sampled[i*3]-centerPoint.x)*scale;
+    targets[i*3+1]=(sampled[i*3+1]-centerPoint.y)*scale;
+    targets[i*3+2]=(sampled[i*3+2]-centerPoint.z)*scale;
+  }
+
+  tempGroup.clear();
+
+  animationProgress=0;
+  assembling=true;
+  paused=false;
+
+  document.getElementById('pauseBtn').textContent='PAUSE MOTION';
+  updateColours();
+
+  setMessage(`Constructing: ${name.toUpperCase()} ...`);
+  setMode('ASSEMBLING');
+}
+
+function disperse() {
+  for(let i=0;i<particleCount;i++) {
+    const r=3+Math.random()*4;
+    const theta=Math.random()*Math.PI*2;
+    const phi=Math.acos(2*Math.random()-1);
+
+    targets[i*3]=r*Math.sin(phi)*Math.cos(theta);
+    targets[i*3+1]=r*Math.cos(phi);
+    targets[i*3+2]=r*Math.sin(phi)*Math.sin(theta);
+  }
+
+  animationProgress=0;
+  assembling=false;
+  setMessage('Nanite swarm dispersed.');
+  setMode('DISPERSING');
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const delta=Math.min(clock.getDelta(),.05);
+  controls.update();
+
+  if(stars) {
+    stars.rotation.y += delta*.008;
+  }
+
+  if(!paused && swarm) {
+    const duration = .95 / speed;
+    animationProgress = Math.min(1,animationProgress + delta/duration);
+
+    const ease = 1 - Math.pow(1-animationProgress,3);
+
+    for(let i=0;i<particleCount;i++) {
+      const j=i*3;
+      positions[j] += (targets[j]-positions[j])*Math.min(1,delta*3.5*speed + ease*.015);
+      positions[j+1] += (targets[j+1]-positions[j+1])*Math.min(1,delta*3.5*speed + ease*.015);
+      positions[j+2] += (targets[j+2]-positions[j+2])*Math.min(1,delta*3.5*speed + ease*.015);
+    }
+
+    geometry.attributes.position.needsUpdate=true;
+
+    if(animationProgress >= 1 && assembling) {
+      assembling=false;
+      setMessage('Assembly complete. Nanite structure stable.');
+      setMode('COMPLETE');
+    } else if(animationProgress >= 1 && !assembling) {
+      setMode('READY');
+    }
+  }
+
+  if(swarm && !paused && modeText.textContent === 'COMPLETE') {
+    swarm.rotation.y += delta*.08;
+  }
+
+  renderer.render(scene,camera);
+}
+
+/* ---------------------------
+   UI EVENTS
+--------------------------- */
+
+function setMessage(text) {
+  message.textContent=text;
+}
+
+function setMode(text) {
+  modeText.textContent=text;
+}
+
+document.getElementById('buildBtn').addEventListener('click',build);
+
+document.getElementById('prompt').addEventListener('keydown',e=>{
+  if(e.key==='Enter' && !e.shiftKey) {
+    e.preventDefault();
+    build();
+  }
 });
 
-quality.addEventListener('change',()=>{
- COUNT=Number(quality.value);
- countLabel.textContent=COUNT.toLocaleString()+' NANITES';
- if(description.value.trim())build();
+document.getElementById('disperseBtn').addEventListener('click',disperse);
+
+document.getElementById('pauseBtn').addEventListener('click',()=>{
+  paused=!paused;
+  document.getElementById('pauseBtn').textContent =
+    paused ? 'RESUME MOTION' : 'PAUSE MOTION';
+  setMode(paused?'PAUSED':'RUNNING');
 });
 
-addEventListener('resize',()=>{
- camera.aspect=innerWidth/innerHeight;
- camera.updateProjectionMatrix();
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
- renderer.setSize(innerWidth,innerHeight);
+document.querySelectorAll('.example').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.getElementById('prompt').value=button.dataset.prompt;
+    build();
+  });
 });
 
-build();
+document.getElementById('quality').addEventListener('change',e=>{
+  const count=Number(e.target.value);
+  createSwarm(count);
+  build();
+});
+
+document.getElementById('colour').addEventListener('change',e=>{
+  currentColor=e.target.value;
+  updateColours();
+});
+
+document.getElementById('speed').addEventListener('input',e=>{
+  speed=Number(e.target.value);
+  document.getElementById('speedValue').textContent=speed.toFixed(1)+'x';
+});
+
+function onResize() {
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+}
+
 </script>
 </body>
 </html>
-
