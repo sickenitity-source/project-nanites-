@@ -4,378 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NANOFORGE | Molecular Assembly System</title>
+<title>NANOFORGE | Swarm Vault</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
-:root {
-  --cyan: #51e8ff;
-  --blue: #398bff;
-  --purple: #a66bff;
-  --bg: #050811;
-  --panel: rgba(12, 21, 38, .88);
-  --border: rgba(81,232,255,.2);
-  --muted: #8194ad;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow: hidden;
-  color: #eaf8ff;
-  background:
-    radial-gradient(ellipse at 50% 45%, #101c32 0%, #080d19 45%, #03050b 100%);
-  font-family: Inter, sans-serif;
-}
-
-#scene {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-}
-
-canvas { display: block; }
-
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(3,7,15,.8), transparent 28%, transparent 72%, rgba(3,7,15,.45)),
-    linear-gradient(0deg, rgba(3,7,15,.7), transparent 35%);
-}
-
-header {
-  position: fixed;
-  z-index: 5;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: 22px 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid rgba(81,232,255,.1);
-  background: rgba(3,7,15,.55);
-  backdrop-filter: blur(14px);
-}
-
-.logo {
-  font-family: Orbitron, sans-serif;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 4px;
-  color: var(--cyan);
-  text-shadow: 0 0 18px rgba(81,232,255,.5);
-}
-
-.logo span {
-  display: block;
-  margin-top: 4px;
-  font-family: Inter, sans-serif;
-  font-size: 9px;
-  letter-spacing: 3px;
-  color: #8299b6;
-  font-weight: 500;
-}
-
-.status {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #9cb3c9;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  background: #45ffb0;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #45ffb0;
-}
-
-.panel {
-  position: fixed;
-  z-index: 4;
-  top: 112px;
-  left: 30px;
-  width: 310px;
-  max-height: calc(100vh - 140px);
-  overflow-y: auto;
-  padding: 23px;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  background: var(--panel);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 15px 50px rgba(0,0,0,.35);
-  scrollbar-width: thin;
-  scrollbar-color: #24536a transparent;
-}
-
-.panel::-webkit-scrollbar { width: 4px; }
-.panel::-webkit-scrollbar-thumb { background: #24536a; }
-
-.eyebrow {
-  color: var(--cyan);
-  font-family: Orbitron, sans-serif;
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
-}
-
-h1 {
-  font-family: Orbitron, sans-serif;
-  font-size: 19px;
-  line-height: 1.5;
-  letter-spacing: 1px;
-  margin: 0 0 8px;
-}
-
-.subtitle {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-  margin-bottom: 22px;
-}
-
-label {
-  display: block;
-  color: #a9bdd2;
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  margin: 17px 0 9px;
-}
-
-textarea, select, input {
-  width: 100%;
-  border: 1px solid rgba(81,232,255,.22);
-  border-radius: 7px;
-  background: rgba(2,8,18,.85);
-  color: #eaf8ff;
-  padding: 12px;
-  outline: none;
-  font: 12px Inter, sans-serif;
-}
-
-textarea {
-  resize: vertical;
-  min-height: 83px;
-  line-height: 1.6;
-}
-
-textarea:focus, select:focus {
-  border-color: var(--cyan);
-  box-shadow: 0 0 13px rgba(81,232,255,.12);
-}
-
-button {
-  border: 1px solid rgba(81,232,255,.25);
-  border-radius: 7px;
-  background: rgba(30,72,100,.25);
-  color: #ccefff;
-  padding: 10px 12px;
-  font: 600 10px Inter, sans-serif;
-  letter-spacing: 1px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-button:hover {
-  border-color: var(--cyan);
-  color: white;
-  background: rgba(81,232,255,.13);
-  box-shadow: 0 0 14px rgba(81,232,255,.12);
-}
-
-button.primary {
-  width: 100%;
-  margin-top: 11px;
-  padding: 14px;
-  color: #031018;
-  border: none;
-  background: linear-gradient(100deg, #54eaff, #639aff);
-  font-family: Orbitron, sans-serif;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-button.primary:hover {
-  color: #031018;
-  box-shadow: 0 0 25px rgba(81,232,255,.4);
-  transform: translateY(-1px);
-}
-
-.button-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 9px;
-}
-
-.examples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.example {
-  padding: 7px 9px;
-  font-size: 9px;
-  letter-spacing: .3px;
-  color: #a9c7dd;
-}
-
-.range-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #9eb2c8;
-  font-size: 10px;
-}
-
-.range-row strong {
-  color: var(--cyan);
-  font-family: Orbitron, sans-serif;
-  font-size: 10px;
-}
-
-input[type=range] {
-  padding: 0;
-  height: 4px;
-  accent-color: var(--cyan);
-  border: none;
-  background: rgba(81,232,255,.15);
-  margin: 12px 0 5px;
-}
-
-select { padding: 10px; }
-
-.info {
-  border-top: 1px solid rgba(81,232,255,.12);
-  margin-top: 20px;
-  padding-top: 14px;
-  color: #6f879f;
-  font-size: 9px;
-  line-height: 1.8;
-}
-
-.info strong { color: #a7dff0; }
-
-.right-info {
-  position: fixed;
-  z-index: 3;
-  right: 28px;
-  bottom: 28px;
-  text-align: right;
-  pointer-events: none;
-  color: #7e9ab5;
-  font-size: 9px;
-  line-height: 2;
-  letter-spacing: 1px;
-}
-
-.right-info strong {
-  color: var(--cyan);
-  font-family: Orbitron, sans-serif;
-}
-
-.center-label {
-  position: fixed;
-  z-index: 3;
-  top: 115px;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  pointer-events: none;
-  color: rgba(164,206,235,.65);
-  font-family: Orbitron, sans-serif;
-  font-size: 9px;
-  letter-spacing: 3px;
-}
-
-#message {
-  margin-top: 8px;
-  min-height: 27px;
-  color: var(--cyan);
-  font-size: 10px;
-  line-height: 1.6;
-}
-
-#loader {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #050811;
-  font-family: Orbitron, sans-serif;
-  font-size: 12px;
-  letter-spacing: 3px;
-  color: var(--cyan);
-  transition: opacity .5s;
-}
-
-.loader-inner { text-align: center; }
-
-.loader-line {
-  width: 180px;
-  height: 2px;
-  background: rgba(81,232,255,.15);
-  margin: 20px auto;
-  overflow: hidden;
-}
-
-.loader-line::after {
-  content: "";
-  display: block;
-  height: 100%;
-  width: 40%;
-  background: var(--cyan);
-  animation: loading 1.2s infinite ease-in-out;
-}
-
-@keyframes loading {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(350%); }
-}
-
-#errorBox {
-  display: none;
-  position: fixed;
-  z-index: 20;
-  inset: 20px;
-  padding: 25px;
-  background: #170a12;
-  border: 1px solid #ff5577;
-  border-radius: 10px;
-  color: #ffdce5;
-  overflow: auto;
-  font: 12px/1.7 Inter, sans-serif;
-}
-
-@media(max-width: 700px) {
-  header { padding: 16px; }
-  .logo { font-size: 16px; }
-  .panel {
-    top: 86px;
-    left: 12px;
-    width: min(310px, calc(100vw - 24px));
-    max-height: calc(100vh - 100px);
-    padding: 17px;
-  }
-  .center-label { display: none; }
-  .right-info { display: none; }
-}
-</style>
-
-<!-- Important: this import map fixes the Three.js / OrbitControls module issue. -->
 <script type="importmap">
 {
   "imports": {
@@ -384,728 +14,944 @@ select { padding: 10px; }
   }
 }
 </script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --cyan:#58eaff;
+  --blue:#438dff;
+  --green:#58ffbd;
+  --bg:#050914;
+  --panel:rgba(10,20,37,.91);
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  overflow:hidden;
+  background:radial-gradient(ellipse at center,#10203a,#050914 70%);
+  color:#e9f7ff;
+  font-family:Inter,sans-serif;
+}
+
+#scene {
+  position:fixed;
+  inset:0;
+  z-index:0;
+}
+
+header {
+  position:fixed;
+  z-index:3;
+  top:0;
+  left:0;
+  right:0;
+  padding:20px 28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(3,8,18,.65);
+  border-bottom:1px solid rgba(88,234,255,.16);
+  backdrop-filter:blur(12px);
+}
+
+.logo {
+  font:800 20px Orbitron,sans-serif;
+  letter-spacing:4px;
+  color:var(--cyan);
+  text-shadow:0 0 15px #168ca8;
+}
+
+.logo small {
+  display:block;
+  font:9px Inter,sans-serif;
+  letter-spacing:3px;
+  color:#829ab5;
+  margin-top:5px;
+}
+
+.status {
+  font-size:10px;
+  letter-spacing:2px;
+  color:#a4c2d6;
+}
+
+.dot {
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+  margin-right:8px;
+}
+
+.panel {
+  position:fixed;
+  z-index:2;
+  left:24px;
+  top:105px;
+  width:320px;
+  max-height:calc(100vh - 125px);
+  overflow:auto;
+  padding:22px;
+  background:var(--panel);
+  border:1px solid rgba(88,234,255,.2);
+  border-radius:12px;
+  backdrop-filter:blur(16px);
+  box-shadow:0 15px 45px #0008;
+  scrollbar-width:thin;
+}
+
+.eyebrow {
+  font:10px Orbitron,sans-serif;
+  color:var(--cyan);
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+
+h1 {
+  font:600 19px Orbitron,sans-serif;
+  margin:0 0 9px;
+  line-height:1.5;
+}
+
+.description {
+  color:#8da4bd;
+  font-size:11px;
+  line-height:1.7;
+  margin-bottom:20px;
+}
+
+.section {
+  border-top:1px solid rgba(88,234,255,.13);
+  padding-top:17px;
+  margin-top:17px;
+}
+
+.label {
+  display:block;
+  color:#a8c1d7;
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-bottom:10px;
+}
+
+.big-number {
+  font:700 23px Orbitron,sans-serif;
+  color:var(--cyan);
+  text-shadow:0 0 15px #168ca8;
+  overflow-wrap:anywhere;
+}
+
+.subtext {
+  color:#728ba4;
+  font-size:10px;
+  margin-top:6px;
+}
+
+input,select {
+  width:100%;
+  padding:11px;
+  border-radius:6px;
+  border:1px solid rgba(88,234,255,.23);
+  outline:none;
+  background:#071323;
+  color:#e9f7ff;
+  font:12px Inter,sans-serif;
+}
+
+input:focus,select:focus {
+  border-color:var(--cyan);
+}
+
+input[type=range] {
+  padding:0;
+  accent-color:var(--cyan);
+  cursor:pointer;
+  margin:10px 0;
+}
+
+button {
+  cursor:pointer;
+  border:1px solid rgba(88,234,255,.25);
+  background:rgba(37,90,120,.25);
+  color:#d9f5ff;
+  border-radius:6px;
+  padding:11px;
+  font:600 10px Inter,sans-serif;
+  letter-spacing:1px;
+  transition:.2s;
+}
+
+button:hover {
+  border-color:var(--cyan);
+  background:rgba(88,234,255,.12);
+  box-shadow:0 0 15px #58eaff22;
+}
+
+button:disabled {
+  opacity:.35;
+  cursor:not-allowed;
+}
+
+.primary {
+  width:100%;
+  margin-top:12px;
+  border:0;
+  background:linear-gradient(100deg,#58eaff,#498dff);
+  color:#03111b;
+  font:700 11px Orbitron,sans-serif;
+  padding:14px;
+}
+
+.primary:hover {
+  background:linear-gradient(100deg,#9af5ff,#8bb7ff);
+  color:#03111b;
+}
+
+.two {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+
+.range-label {
+  display:flex;
+  justify-content:space-between;
+  color:#8fa9c0;
+  font-size:10px;
+}
+
+.range-label strong {
+  color:var(--cyan);
+  font-family:Orbitron,sans-serif;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:13px;
+}
+
+.stat {
+  padding:11px;
+  border:1px solid rgba(88,234,255,.12);
+  border-radius:7px;
+  background:#081526;
+}
+
+.stat span {
+  display:block;
+  color:#7d96ae;
+  font-size:9px;
+  letter-spacing:1px;
+  margin-bottom:7px;
+}
+
+.stat strong {
+  font:600 14px Orbitron,sans-serif;
+  color:#bdefff;
+}
+
+#message {
+  min-height:32px;
+  margin-top:12px;
+  color:var(--cyan);
+  font-size:10px;
+  line-height:1.6;
+}
+
+.footer {
+  margin-top:17px;
+  padding-top:13px;
+  border-top:1px solid rgba(88,234,255,.12);
+  color:#7188a0;
+  font-size:9px;
+  line-height:1.8;
+}
+
+#sceneLabel {
+  position:fixed;
+  z-index:1;
+  top:95px;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  pointer-events:none;
+  font:10px Orbitron,sans-serif;
+  letter-spacing:3px;
+  color:#87bbd0;
+  white-space:nowrap;
+}
+
+#sceneLabel small {
+  display:block;
+  margin-top:7px;
+  color:#64869f;
+  font:9px Inter,sans-serif;
+  letter-spacing:2px;
+}
+
+#loader {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#050914;
+  color:var(--cyan);
+  font:12px Orbitron,sans-serif;
+  letter-spacing:3px;
+}
+
+#error {
+  display:none;
+  position:fixed;
+  inset:15px;
+  z-index:20;
+  padding:25px;
+  overflow:auto;
+  background:#1a0b13;
+  border:1px solid #ff6688;
+  border-radius:10px;
+  color:#ffdce5;
+  font:12px/1.7 Inter,sans-serif;
+}
+
+@media(max-width:700px) {
+  header { padding:15px; }
+  .logo { font-size:15px; }
+  .panel {
+    top:85px;
+    left:10px;
+    width:min(320px,calc(100vw - 20px));
+    max-height:calc(100vh - 95px);
+    padding:16px;
+  }
+  #sceneLabel { display:none; }
+}
+</style>
 </head>
 
 <body>
 
 <div id="scene"></div>
-<div class="overlay"></div>
-
-<div id="loader">
-  <div class="loader-inner">
-    NANOFORGE INITIALIZING
-    <div class="loader-line"></div>
-    <small style="font-size:9px;color:#66849e">CALIBRATING PARTICLE SYSTEMS</small>
-  </div>
-</div>
-
-<div id="errorBox"></div>
+<div id="loader">INITIALIZING SWARM VAULT...</div>
+<div id="error"></div>
 
 <header>
   <div class="logo">
-    NANO<span>FORGE // MOLECULAR ASSEMBLY SYSTEM</span>
+    NANO<span>FORGE <small>SWARM VAULT // GEN 04</small></span>
   </div>
-  <div class="status">
-    <span class="status-dot"></span>
-    SYSTEM ONLINE
-  </div>
+  <div class="status"><span class="dot"></span>VAULT ONLINE</div>
 </header>
 
-<div class="center-label">3D MOLECULAR CONSTRUCTION CHAMBER</div>
+<div id="sceneLabel">
+  MOLECULAR STORAGE CHAMBER
+  <small>10 MILLION UNIT CAPACITY</small>
+</div>
 
-<section class="panel">
-  <div class="eyebrow">NANOFORGE // GEN 03</div>
-  <h1>What shall we build?</h1>
-  <div class="subtitle">
-    Describe an object. The nanite swarm will attempt to construct its shape.
+<div class="panel">
+  <div class="eyebrow">CENTRAL STORAGE SYSTEM</div>
+  <h1>Nanobot Vault</h1>
+  <div class="description">
+    Store, withdraw and deploy nanobots from your central swarm reserve.
   </div>
 
-  <label for="prompt">OBJECT DESCRIPTION</label>
-  <textarea id="prompt" placeholder="Example: A futuristic blue sports car with glowing wheels...">A futuristic sports car</textarea>
+  <div class="section">
+    <span class="label">TOTAL VAULT INVENTORY</span>
+    <div class="big-number" id="inventory">10,000,000</div>
+    <div class="subtext">Available nanobots in storage</div>
 
-  <button class="primary" id="buildBtn">⚡ INITIATE ASSEMBLY</button>
-
-  <div class="button-row">
-    <button id="disperseBtn">DISPERSE SWARM</button>
-    <button id="pauseBtn">PAUSE MOTION</button>
+    <div class="stats">
+      <div class="stat">
+        <span>DEPLOYED</span>
+        <strong id="deployed">0</strong>
+      </div>
+      <div class="stat">
+        <span>CAPACITY</span>
+        <strong>10M</strong>
+      </div>
+    </div>
   </div>
 
-  <div id="message">Awaiting construction command...</div>
+  <div class="section">
+    <span class="label">SELECT WITHDRAWAL AMOUNT</span>
 
-  <label>QUICK IDEAS</label>
-  <div class="examples">
-    <button class="example" data-prompt="A futuristic sports car">SPORTS CAR</button>
-    <button class="example" data-prompt="A beautiful flower with petals">FLOWER</button>
-    <button class="example" data-prompt="A detailed rocket ship">ROCKET</button>
-    <button class="example" data-prompt="A butterfly with wide wings">BUTTERFLY</button>
-    <button class="example" data-prompt="A planet with rings">PLANET</button>
-    <button class="example" data-prompt="A futuristic robot">ROBOT</button>
-    <button class="example" data-prompt="A medieval castle">CASTLE</button>
-    <button class="example" data-prompt="A dragon">DRAGON</button>
+    <div class="range-label">
+      <span>SELECTED UNITS</span>
+      <strong id="amountLabel">1,000</strong>
+    </div>
+
+    <input id="amountSlider" type="range"
+      min="100" max="5000" step="100" value="1000">
+
+    <input id="amountInput" type="number"
+      min="100" max="5000" step="100" value="1000">
+
+    <div class="subtext">
+      Maximum active swarm: 5,000 particles
+    </div>
+
+    <button class="primary" id="pullButton">
+      ↓ WITHDRAW NANOBOTS
+    </button>
+
+    <div class="two" style="margin-top:9px">
+      <button class="preset" data-amount="500">500 UNITS</button>
+      <button class="preset" data-amount="1000">1,000 UNITS</button>
+      <button class="preset" data-amount="2500">2,500 UNITS</button>
+      <button class="preset" data-amount="5000">5,000 UNITS</button>
+    </div>
   </div>
 
-  <label>PARTICLE QUALITY</label>
-  <select id="quality">
-    <option value="1500">LOW // 1,500 NANITES</option>
-    <option value="2500" selected>MEDIUM // 2,500 NANITES</option>
-    <option value="3500">HIGH // 3,500 NANITES</option>
-    <option value="4500">ULTRA // 4,500 NANITES</option>
-  </select>
+  <div class="section">
+    <span class="label">DEPLOYED SWARM</span>
 
-  <label>SWARM COLOUR</label>
-  <select id="colour">
-    <option value="cyan">CYBER CYAN</option>
-    <option value="blue">ELECTRIC BLUE</option>
-    <option value="purple">NEBULA PURPLE</option>
-    <option value="green">PLASMA GREEN</option>
-    <option value="gold">SOLAR GOLD</option>
-    <option value="rainbow">SPECTRUM</option>
-  </select>
+    <div class="big-number" id="activeCount">0</div>
+    <div class="subtext">Nanobots currently outside the vault</div>
 
-  <label>ASSEMBLY SPEED</label>
-  <div class="range-row">
-    <span>STABLE</span>
-    <strong id="speedValue">1.0x</strong>
-    <span>RAPID</span>
+    <button class="primary" id="returnButton" disabled>
+      ↑ RETURN SWARM TO VAULT
+    </button>
+
+    <button style="width:100%;margin-top:9px" id="returnAllButton" disabled>
+      RETURN ALL NANOBOTS
+    </button>
   </div>
-  <input id="speed" type="range" min=".4" max="2.5" value="1" step=".1">
 
-  <div class="info">
-    <strong>CONTROL:</strong> Drag to rotate the object. Scroll to zoom. <br>
-    <strong>NOTE:</strong> More particles may reduce performance on some devices.
+  <div class="section">
+    <span class="label">SWARM DISPLAY</span>
+
+    <label class="range-label">
+      <span>PARTICLE SIZE</span>
+      <strong id="sizeLabel">1.0x</strong>
+    </label>
+    <input id="particleSize" type="range"
+      min=".5" max="2.5" value="1" step=".1">
+
+    <label class="range-label">
+      <span>SWARM COLOUR</span>
+    </label>
+    <select id="colour">
+      <option value="cyan">CYBER CYAN</option>
+      <option value="blue">ELECTRIC BLUE</option>
+      <option value="purple">NEBULA PURPLE</option>
+      <option value="green">PLASMA GREEN</option>
+      <option value="gold">SOLAR GOLD</option>
+      <option value="rainbow">SPECTRUM</option>
+    </select>
   </div>
-</section>
 
-<div class="right-info">
-  <div>ACTIVE PARTICLES: <strong id="particleCount">2500</strong></div>
-  <div>ENGINE: <strong>THREE.JS GPU</strong></div>
-  <div>MODE: <strong id="modeText">IDLE</strong></div>
-  <div>RENDER: <strong>REAL-TIME 3D</strong></div>
+  <div id="message">Vault initialized. All units stored.</div>
+
+  <div class="footer">
+    <strong>STORAGE:</strong> Virtual inventory of 10 million units.<br>
+    <strong>RENDERING:</strong> Only active units are drawn as particles.<br>
+    <strong>CONTROLS:</strong> Drag to rotate. Scroll to zoom.
+  </div>
 </div>
 
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-/* ---------------------------
-   SYSTEM SETUP
---------------------------- */
+/* =================================
+   NANOFORGE SWARM VAULT
+================================= */
+
+const MAX_INVENTORY = 10000000;
+const MAX_ACTIVE = 5000;
+const STORAGE_KEY = 'nanoforge_vault_inventory';
+
+let inventory = MAX_INVENTORY;
+let activeCount = 0;
+let swarm = null;
+let swarmGeometry = null;
+let swarmMaterial = null;
+let vaultParticles = null;
+let vaultGeometry = null;
+let vaultMaterial = null;
+let scene, camera, renderer, controls;
+let activePositions = null;
+let activeTargets = null;
+let clock = new THREE.Clock();
+let animation = 1;
+let currentColour = 'cyan';
+let particleSize = 1;
+let paused = false;
 
 const sceneElement = document.getElementById('scene');
 const message = document.getElementById('message');
-const modeText = document.getElementById('modeText');
 
-let scene, camera, renderer, controls;
-let swarm, geometry, material;
-let positions, targets, colors;
-let particleCount = 2500;
-let paused = false;
-let assembling = false;
-let animationProgress = 1;
-let speed = 1;
-let currentColor = 'cyan';
-let clock = new THREE.Clock();
-let stars;
-
-const palette = {
-  cyan: new THREE.Color('#55eaff'),
-  blue: new THREE.Color('#428cff'),
-  purple: new THREE.Color('#b078ff'),
-  green: new THREE.Color('#6affb5'),
-  gold: new THREE.Color('#ffd36a')
+const colours = {
+  cyan: 0x58eaff,
+  blue: 0x438dff,
+  purple: 0xb17aff,
+  green: 0x58ffbd,
+  gold: 0xffd36a
 };
 
-function showError(error) {
-  const box = document.getElementById('errorBox');
-  box.style.display = 'block';
-  box.innerHTML = `
-    <h2>NANOFORGE COULD NOT INITIALIZE</h2>
-    <p>The 3D engine encountered an error.</p>
-    <pre style="white-space:pre-wrap">${String(error?.stack || error)}</pre>
-    <p>Check your internet connection and make sure the browser supports WebGL.
-    If this continues, send a screenshot of this error.</p>`;
+function reportError(err) {
+  const el = document.getElementById('error');
+  el.style.display = 'block';
+  el.innerHTML = `
+    <h2>SWARM VAULT ERROR</h2>
+    <p>The 3D system could not initialize.</p>
+    <pre style="white-space:pre-wrap">${String(err?.stack || err)}</pre>
+    <p>Check your internet connection and browser WebGL support.</p>`;
   document.getElementById('loader').style.display = 'none';
 }
 
 try {
+  loadInventory();
   init();
   animate();
-} catch (error) {
-  showError(error);
+} catch(err) {
+  reportError(err);
 }
+
+/* =================================
+   STORAGE
+================================= */
+
+function loadInventory() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved !== null) {
+      const value = Number(saved);
+      if(Number.isSafeInteger(value) && value >= 0 && value <= MAX_INVENTORY) {
+        inventory = value;
+      }
+    }
+  } catch(err) {
+    console.warn('Local storage unavailable. Using temporary inventory.',err);
+  }
+}
+
+function saveInventory() {
+  try {
+    localStorage.setItem(STORAGE_KEY,String(inventory));
+  } catch(err) {
+    console.warn('Could not save inventory.',err);
+  }
+}
+
+/* =================================
+   SCENE
+================================= */
 
 function init() {
   scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x050811, 0.025);
+  scene.fog = new THREE.FogExp2(0x050914,.018);
 
   camera = new THREE.PerspectiveCamera(
-    55,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    1000
+    55,window.innerWidth/window.innerHeight,.1,1000
   );
-  camera.position.set(0, 1.5, 10);
+  camera.position.set(0,2,11);
 
   renderer = new THREE.WebGLRenderer({
-    antialias: true,
-    alpha: true,
-    powerPreference: 'high-performance'
+    antialias:true,
+    alpha:true,
+    powerPreference:'high-performance'
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setClearColor(0x050811, 0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  renderer.setClearColor(0x050914,0);
   sceneElement.appendChild(renderer.domElement);
 
-  controls = new OrbitControls(camera, renderer.domElement);
+  controls = new OrbitControls(camera,renderer.domElement);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.055;
-  controls.minDistance = 4;
+  controls.target.set(0,0,0);
+  controls.minDistance = 5;
   controls.maxDistance = 20;
-  controls.target.set(0, 0, 0);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+  scene.add(new THREE.AmbientLight(0xffffff,1.2));
 
-  const light1 = new THREE.PointLight(0x55eaff, 35, 30);
-  light1.position.set(4, 5, 5);
-  scene.add(light1);
+  const light = new THREE.PointLight(0x58eaff,35,35);
+  light.position.set(4,5,5);
+  scene.add(light);
 
-  const light2 = new THREE.PointLight(0x7855ff, 25, 30);
-  light2.position.set(-5, -3, -4);
-  scene.add(light2);
+  const purpleLight = new THREE.PointLight(0x7955ff,20,30);
+  purpleLight.position.set(-5,-3,-4);
+  scene.add(purpleLight);
 
-  createStars();
-  createSwarm(particleCount);
-  addGrid();
+  createVault();
+  createBackground();
 
-  window.addEventListener('resize', onResize);
+  window.addEventListener('resize',resize);
 
-  document.getElementById('loader').style.opacity = '0';
-  setTimeout(() => {
-    document.getElementById('loader').style.display = 'none';
-  }, 600);
-
-  setMessage('System ready. Enter a construction command.');
-  setMode('READY');
+  updateUI();
+  document.getElementById('loader').style.display = 'none';
+  say('Vault online. 10 million unit capacity initialized.');
 }
 
-/* ---------------------------
-   BACKGROUND
---------------------------- */
+/* =================================
+   STORAGE BOX
+================================= */
 
-function createStars() {
-  const count = 900;
-  const geo = new THREE.BufferGeometry();
-  const data = new Float32Array(count * 3);
+function createVault() {
+  const boxGroup = new THREE.Group();
 
-  for (let i = 0; i < count; i++) {
-    const radius = 25 + Math.random() * 55;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
+  const edges = new THREE.EdgesGeometry(
+    new THREE.BoxGeometry(5,4,4)
+  );
 
-    data[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
-    data[i * 3 + 1] = radius * Math.cos(phi);
-    data[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
-  }
-
-  geo.setAttribute('position', new THREE.BufferAttribute(data, 3));
-
-  const mat = new THREE.PointsMaterial({
-    color: 0x6c9dc5,
-    size: 0.055,
-    transparent: true,
-    opacity: 0.65,
-    sizeAttenuation: true
+  const edgeMaterial = new THREE.LineBasicMaterial({
+    color:0x58eaff,
+    transparent:true,
+    opacity:.85
   });
 
-  stars = new THREE.Points(geo, mat);
-  scene.add(stars);
+  const outline = new THREE.LineSegments(edges,edgeMaterial);
+  boxGroup.add(outline);
+
+  const inner = new THREE.Mesh(
+    new THREE.BoxGeometry(4.94,3.94,3.94),
+    new THREE.MeshBasicMaterial({
+      color:0x0c2638,
+      transparent:true,
+      opacity:.12,
+      side:THREE.BackSide
+    })
+  );
+  boxGroup.add(inner);
+
+  const lid = new THREE.Mesh(
+    new THREE.BoxGeometry(5.08,.08,4.08),
+    new THREE.MeshBasicMaterial({
+      color:0x58eaff,
+      transparent:true,
+      opacity:.22
+    })
+  );
+  lid.position.y=2.04;
+  boxGroup.add(lid);
+
+  const corners = [
+    [-2.5,-2,-2],
+    [2.5,-2,-2],
+    [-2.5,2,-2],
+    [2.5,2,-2],
+    [-2.5,-2,2],
+    [2.5,-2,2],
+    [-2.5,2,2],
+    [2.5,2,2]
+  ];
+
+  corners.forEach(([x,y,z])=>{
+    const orb = new THREE.Mesh(
+      new THREE.SphereGeometry(.09,10,10),
+      new THREE.MeshBasicMaterial({color:0x58eaff})
+    );
+    orb.position.set(x,y,z);
+    boxGroup.add(orb);
+  });
+
+  scene.add(boxGroup);
+  createVaultParticles();
 }
 
-function addGrid() {
-  const grid = new THREE.GridHelper(24, 40, 0x16445a, 0x102236);
-  grid.position.y = -3.2;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.24;
+function createVaultParticles() {
+  // This is a visual sample of the stored swarm.
+  // It is NOT ten million individually rendered particles.
+  const count = 1800;
+  const data = new Float32Array(count*3);
+
+  for(let i=0;i<count;i++) {
+    data[i*3]=(Math.random()-.5)*4.7;
+    data[i*3+1]=(Math.random()-.5)*3.7;
+    data[i*3+2]=(Math.random()-.5)*3.7;
+  }
+
+  vaultGeometry = new THREE.BufferGeometry();
+  vaultGeometry.setAttribute(
+    'position',new THREE.BufferAttribute(data,3)
+  );
+
+  vaultMaterial = new THREE.PointsMaterial({
+    color:0x58eaff,
+    size:.045,
+    transparent:true,
+    opacity:.8,
+    blending:THREE.AdditiveBlending,
+    depthWrite:false
+  });
+
+  vaultParticles = new THREE.Points(vaultGeometry,vaultMaterial);
+  scene.add(vaultParticles);
+}
+
+/* =================================
+   BACKGROUND
+================================= */
+
+function createBackground() {
+  const count=700;
+  const data=new Float32Array(count*3);
+
+  for(let i=0;i<count;i++) {
+    const r=20+Math.random()*45;
+    const a=Math.random()*Math.PI*2;
+    const b=Math.acos(2*Math.random()-1);
+
+    data[i*3]=r*Math.sin(b)*Math.cos(a);
+    data[i*3+1]=r*Math.cos(b);
+    data[i*3+2]=r*Math.sin(b)*Math.sin(a);
+  }
+
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(data,3));
+
+  const mat=new THREE.PointsMaterial({
+    color:0x7299bd,
+    size:.045,
+    transparent:true,
+    opacity:.5
+  });
+
+  scene.add(new THREE.Points(geo,mat));
+
+  const grid=new THREE.GridHelper(24,40,0x16445a,0x102236);
+  grid.position.y=-3.2;
+  grid.material.transparent=true;
+  grid.material.opacity=.2;
   scene.add(grid);
 }
 
-/* ---------------------------
-   PARTICLE SYSTEM
---------------------------- */
-
-function createSwarm(count) {
-  if (swarm) {
-    scene.remove(swarm);
-    geometry.dispose();
-    material.dispose();
-  }
-
-  particleCount = count;
-  positions = new Float32Array(count * 3);
-  targets = new Float32Array(count * 3);
-  colors = new Float32Array(count * 3);
-
-  for (let i = 0; i < count; i++) {
-    const r = 2 + Math.random() * 4;
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-
-    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.cos(phi);
-    positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
-
-    targets[i * 3] = 0;
-    targets[i * 3 + 1] = 0;
-    targets[i * 3 + 2] = 0;
-  }
-
-  geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-  material = new THREE.PointsMaterial({
-    size: 0.065,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.95,
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-    sizeAttenuation: true
-  });
-
-  swarm = new THREE.Points(geometry, material);
-  scene.add(swarm);
-
-  updateColours();
-  document.getElementById('particleCount').textContent = count.toLocaleString();
-}
-
-function updateColours() {
-  const base = palette[currentColor] || palette.cyan;
-
-  for (let i = 0; i < particleCount; i++) {
-    let c;
-
-    if (currentColor === 'rainbow') {
-      c = new THREE.Color().setHSL(i / particleCount, 0.9, 0.65);
-    } else {
-      const variation = 0.72 + Math.random() * 0.45;
-      c = base.clone().multiplyScalar(variation);
-    }
-
-    colors[i * 3] = c.r;
-    colors[i * 3 + 1] = c.g;
-    colors[i * 3 + 2] = c.b;
-  }
-
-  geometry.attributes.color.needsUpdate = true;
-}
-
-/* ---------------------------
-   GEOMETRY CREATION
---------------------------- */
-
-function makeGroup() {
-  return new THREE.Group();
-}
-
-function addMesh(group, geo, x, y, z, sx=1, sy=1, sz=1, rx=0, ry=0, rz=0) {
-  const mesh = new THREE.Mesh(geo);
-  mesh.position.set(x, y, z);
-  mesh.scale.set(sx, sy, sz);
-  mesh.rotation.set(rx, ry, rz);
-  group.add(mesh);
-  return mesh;
-}
-
-function box(group, x,y,z,sx,sy,sz, rx=0,ry=0,rz=0) {
-  return addMesh(group, new THREE.BoxGeometry(1,1,1), x,y,z,sx,sy,sz,rx,ry,rz);
-}
-
-function sphere(group, x,y,z,sx,sy,sz) {
-  return addMesh(group, new THREE.SphereGeometry(1,16,12), x,y,z,sx,sy,sz);
-}
-
-function cylinder(group,x,y,z,r1,r2,h,rx=0,ry=0,rz=0) {
-  return addMesh(group,new THREE.CylinderGeometry(r1,r2,h,16),x,y,z,1,1,1,rx,ry,rz);
-}
-
-function torus(group,x,y,z,r,tube,rx=0,ry=0,rz=0) {
-  return addMesh(group,new THREE.TorusGeometry(r,tube,8,40),x,y,z,1,1,1,rx,ry,rz);
-}
-
-function tube(group, points, radius=0.07) {
-  const curve = new THREE.CatmullRomCurve3(
-    points.map(p => new THREE.Vector3(p[0],p[1],p[2]))
-  );
-  const geo = new THREE.TubeGeometry(curve, 40, radius, 8, false);
-  group.add(new THREE.Mesh(geo));
-}
-
-function makeCar(group) {
-  box(group,0,0,0,3.5,.65,1.4);
-  box(group,-.2,.55,0,1.8,.65,1.15);
-  box(group,-.2,.62,0,1.3,.43,1.18);
-  box(group,1.4,-.15,0,.25,.18,1.42);
-  box(group,-1.6,-.1,0,.25,.18,1.42);
-
-  for (const x of [-1.15,1.15]) {
-    for (const z of [-.76,.76]) {
-      torus(group,x,-.45,z,.34,.1,Math.PI/2,0,0);
-    }
-  }
-
-  for (const z of [-.72,.72]) {
-    box(group,1.72,.1,z,.2,.16,.08);
-  }
-}
-
-function makeRocket(group) {
-  cylinder(group,0,-.4,0,.55,.55,2.2);
-  const cone = new THREE.ConeGeometry(.55,.9,24);
-  addMesh(group,cone,0,1.15,0);
-  cylinder(group,0,-1.3,0,.3,.55,.6);
-
-  for (let i=0;i<3;i++) {
-    const angle = i*Math.PI*2/3;
-    const fin = box(group,
-      Math.cos(angle)*.55,-.85,Math.sin(angle)*.55,
-      .75,.12,.15,0,-angle,0);
-  }
-
-  cylinder(group,0,-1.85,0,.2,.35,.6);
-}
-
-function makeFlower(group) {
-  cylinder(group,0,-.8,0,.07,.07,1.8);
-  sphere(group,0,.1,0,.2,.2,.2);
-
-  for(let i=0;i<10;i++) {
-    const a=i*Math.PI*2/10;
-    sphere(group,Math.cos(a)*.48,.15,Math.sin(a)*.48,.48,.16,.27);
-  }
-
-  sphere(group,0,.22,0,.22,.22,.22);
-
-  const leaf1 = sphere(group,-.38,-.55,0,.5,.12,.2);
-  leaf1.rotation.z=-.4;
-  const leaf2 = sphere(group,.38,-.9,0,.5,.12,.2);
-  leaf2.rotation.z=.4;
-}
-
-function makeButterfly(group) {
-  sphere(group,0,0,0,.12,.85,.12);
-
-  for (const side of [-1,1]) {
-    const upper = sphere(group,side*.75,.4,0,.85,.65,.12);
-    upper.rotation.z=side*.35;
-
-    const lower = sphere(group,side*.7,-.45,0,.65,.48,.12);
-    lower.rotation.z=-side*.3;
-  }
-
-  tube(group,[[0,.6,0],[-.15,1,0],[-.35,1.25,0]],.025);
-  tube(group,[[0,.6,0],[.15,1,0],[.35,1.25,0]],.025);
-}
-
-function makePlanet(group) {
-  sphere(group,0,0,0,1.25,1.25,1.25);
-  const ring = torus(group,0,0,0,1.8,.09,.65,0,0);
-  ring.scale.set(1,1,.55);
-  torus(group,0,0,0,1.45,.035,.65,0,0);
-}
-
-function makeFish(group) {
-  sphere(group,0,0,0,1.1,.58,.48);
-
-  const tail = new THREE.ConeGeometry(.55,.85,3);
-  addMesh(group,tail,-1.35,0,0,1,1,.8,0,0,Math.PI/2);
-
-  const fin = new THREE.ConeGeometry(.35,.6,3);
-  addMesh(group,fin,0,.55,0,1,1,.6,0,0,Math.PI);
-  addMesh(group,fin,0,-.55,0,1,1,.6,0,0,0);
-
-  sphere(group,.75,.12,.39,.09,.09,.09);
-}
-
-function makeBird(group) {
-  sphere(group,0,0,0,.75,.4,.35);
-  sphere(group,.65,.35,0,.35,.35,.35);
-  const beak = new THREE.ConeGeometry(.16,.45,8);
-  addMesh(group,beak,1,.35,0,1,1,1,0,0,-Math.PI/2);
-
-  for (const side of [-1,1]) {
-    const wing = sphere(group,-.1,.2,side*.65,.85,.12,.55);
-    wing.rotation.z=side*.18;
-  }
-
-  tube(group,[[0,-.25,0],[-.15,-.7,0]],.035);
-  tube(group,[[.2,-.25,0],[.35,-.7,0]],.035);
-}
-
-function makeAirplane(group) {
-  box(group,0,0,0,3.3,.22,.3);
-  box(group,-.1,.05,0,.9,.3,.3);
-
-  box(group,0,.1,0,1.5,.1,3.2);
-  box(group,-1.35,.05,0,.65,.1,1.2);
-  box(group,-1.45,.45,0,.45,.9,.12);
-  sphere(group,1.45,0,0,.45,.14,.14);
-}
-
-function makeHouse(group) {
-  box(group,0,-.45,0,2.4,1.7,1.8);
-
-  const roof = new THREE.ConeGeometry(1.8,1.4,4);
-  addMesh(group,roof,0,.9,0,1,1,.8,0,Math.PI/4,0);
-
-  box(group,0,-.7,.93,.55,.9,.08);
-  box(group,-.7,-.2,.93,.38,.4,.08);
-  box(group,.7,-.2,.93,.38,.4,.08);
-}
-
-function makeTree(group) {
-  cylinder(group,0,-.7,0,.22,.3,1.7);
-
-  sphere(group,0,.5,0,.9,1.1,.9);
-  sphere(group,-.55,.15,.05,.65,.7,.65);
-  sphere(group,.55,.15,-.05,.65,.7,.65);
-  sphere(group,0,1.1,0,.65,.75,.65);
-}
-
-function makeRobot(group) {
-  box(group,0,.5,0,1.1,1.05,.8);
-  box(group,0,1.35,0,.8,.65,.7);
-  sphere(group,-.2,1.4,.36,.09,.09,.06);
-  sphere(group,.2,1.4,.36,.09,.09,.06);
-  box(group,0,.15,0,.55,.25,.55);
-
-  for(const side of [-1,1]) {
-    box(group,side*.85,.5,0,.3,.9,.35);
-    box(group,side*.28,-.55,0,.3,.8,.35);
-    box(group,side*.28,-1.05,0,.5,.2,.5);
-  }
-}
-
-function makeCastle(group) {
-  box(group,0,-.5,0,2.5,1.8,1.6);
-
-  for(const x of [-1.15,1.15]) {
-    for(const z of [-.7,.7]) {
-      box(group,x,.25,z,.55,2,.55);
-      const roof = new THREE.ConeGeometry(.42,.85,4);
-      addMesh(group,roof,x,1.65,z,1,1,1,0,Math.PI/4,0);
-    }
-  }
-
-  box(group,0,-.75,.83,.6,1.1,.1);
-}
-
-function makeDragon(group) {
-  sphere(group,0,0,0,.9,.5,.45);
-  sphere(group,.8,.15,0,.42,.35,.35);
-  sphere(group,1.15,.2,0,.25,.12,.2);
-
-  tube(group,[[.5,-.15,0],[.1,-.5,0],[-.5,-.55,0],[-1,-.2,0]],.13);
-  tube(group,[[-1,-.2,0],[-1.4,.1,0]],.07);
-
-  for(const side of [-1,1]) {
-    const wing = sphere(group,-.2,.55,side*.55,.85,.12,.55);
-    wing.rotation.z=side*.35;
-    tube(group,[[-.2,.55,side*.4],[-.8,1.3,side*.7],[-1.1,.65,side*.7]],.045);
-  }
-
-  for(const x of [-.45,.45]) {
-    tube(group,[[x,-.25,0],[x,-.8,0],[x+.1,-1,0]],.09);
-  }
-}
-
-function makeGeneric(group) {
-  sphere(group,0,0,0,1.1,1.1,1.1);
-  torus(group,0,0,0,1.45,.08,.8,.3,.2);
-  torus(group,0,0,0,.9,.06,.3,.8,.2);
-
-  for(let i=0;i<8;i++) {
-    const a=i*Math.PI/4;
-    sphere(group,Math.cos(a)*1.5,Math.sin(a)*1.5,0,.18,.18,.18);
-  }
-}
-
-function interpretPrompt(prompt) {
-  const p = prompt.toLowerCase();
-
-  if (p.includes('car') || p.includes('vehicle') || p.includes('automobile')) return ['car',makeCar];
-  if (p.includes('rocket') || p.includes('spaceship') || p.includes('space ship')) return ['rocket',makeRocket];
-  if (p.includes('flower') || p.includes('rose') || p.includes('tulip')) return ['flower',makeFlower];
-  if (p.includes('butterfly')) return ['butterfly',makeButterfly];
-  if (p.includes('planet') || p.includes('saturn') || p.includes('world')) return ['planet',makePlanet];
-  if (p.includes('fish') || p.includes('shark') || p.includes('whale')) return ['fish',makeFish];
-  if (p.includes('bird') || p.includes('eagle') || p.includes('phoenix')) return ['bird',makeBird];
-  if (p.includes('airplane') || p.includes('plane') || p.includes('jet')) return ['airplane',makeAirplane];
-  if (p.includes('house') || p.includes('home') || p.includes('cabin')) return ['house',makeHouse];
-  if (p.includes('tree') || p.includes('forest')) return ['tree',makeTree];
-  if (p.includes('robot') || p.includes('android')) return ['robot',makeRobot];
-  if (p.includes('castle') || p.includes('fortress')) return ['castle',makeCastle];
-  if (p.includes('dragon')) return ['dragon',makeDragon];
-
-  return ['abstract form',makeGeneric];
-}
-
-/* ---------------------------
-   SURFACE SAMPLING
---------------------------- */
-
-function collectTriangles(group) {
-  group.updateMatrixWorld(true);
-  const triangles = [];
-  let totalArea = 0;
-
-  group.traverse(obj => {
-    if (!obj.isMesh) return;
-
-    const geo = obj.geometry;
-    const pos = geo.attributes.position;
-    const index = geo.index;
-    const matrix = obj.matrixWorld;
-
-    const a = new THREE.Vector3();
-    const b = new THREE.Vector3();
-    const c = new THREE.Vector3();
-
-    const triangleCount = index ? index.count / 3 : pos.count / 3;
-
-    for(let i=0;i<triangleCount;i++) {
-      const ia = index ? index.getX(i*3) : i*3;
-      const ib = index ? index.getX(i*3+1) : i*3+1;
-      const ic = index ? index.getX(i*3+2) : i*3+2;
-
-      a.fromBufferAttribute(pos,ia).applyMatrix4(matrix);
-      b.fromBufferAttribute(pos,ib).applyMatrix4(matrix);
-      c.fromBufferAttribute(pos,ic).applyMatrix4(matrix);
-
-      const area = b.clone().sub(a).cross(c.clone().sub(a)).length() * .5;
-      if(area < 0.000001) continue;
-
-      totalArea += area;
-      triangles.push({
-        a:a.clone(),
-        b:b.clone(),
-        c:c.clone(),
-        cumulative:totalArea
-      });
-    }
-  });
-
-  return {triangles,totalArea};
-}
-
-function sampleShape(group, count) {
-  const {triangles,totalArea} = collectTriangles(group);
-  const output = new Float32Array(count * 3);
-
-  if(!triangles.length || totalArea === 0) {
-    return output;
-  }
-
-  for(let i=0;i<count;i++) {
-    const r = Math.random() * totalArea;
-
-    let low=0, high=triangles.length-1;
-    while(low < high) {
-      const mid=(low+high)>>1;
-      if(triangles[mid].cumulative < r) low=mid+1;
-      else high=mid;
-    }
-
-    const tri=triangles[low];
-    const u=Math.random();
-    const v=Math.random();
-    const root=Math.sqrt(u);
-
-    const w1=1-root;
-    const w2=root*(1-v);
-    const w3=root*v;
-
-    const point = tri.a.clone().multiplyScalar(w1)
-      .add(tri.b.clone().multiplyScalar(w2))
-      .add(tri.c.clone().multiplyScalar(w3));
-
-    output[i*3]=point.x;
-    output[i*3+1]=point.y;
-    output[i*3+2]=point.z;
-  }
-
-  return output;
-}
-
-/* ---------------------------
-   BUILD AND ANIMATION
---------------------------- */
-
-function build() {
-  const prompt = document.getElementById('prompt').value.trim();
-
-  if(!prompt) {
-    setMessage('Enter an object description first.');
+/* =================================
+   PULL NANOBOTS
+================================= */
+
+function withdraw() {
+  const amount = Number(document.getElementById('amountInput').value);
+
+  if(!Number.isInteger(amount) || amount < 100 || amount > MAX_ACTIVE) {
+    say('Choose a whole number between 100 and 5,000.');
     return;
   }
 
-  const [name, builder] = interpretPrompt(prompt);
-  const group = makeGroup();
-
-  builder(group);
-
-  const sampled = sampleShape(group,particleCount);
-
-  group.clear();
-  const center = new THREE.Box3();
-  const tempGroup = makeGroup();
-  builder(tempGroup);
-  tempGroup.updateMatrixWorld(true);
-  center.setFromObject(tempGroup);
-
-  const size = center.getSize(new THREE.Vector3());
-  const maxDim = Math.max(size.x,size.y,size.z) || 1;
-  const scale = 4.2 / maxDim;
-
-  const centerPoint = center.getCenter(new THREE.Vector3());
-
-  for(let i=0;i<particleCount;i++) {
-    targets[i*3]=(sampled[i*3]-centerPoint.x)*scale;
-    targets[i*3+1]=(sampled[i*3+1]-centerPoint.y)*scale;
-    targets[i*3+2]=(sampled[i*3+2]-centerPoint.z)*scale;
+  if(amount > inventory) {
+    say('Not enough nanobots remain in storage.');
+    return;
   }
 
-  tempGroup.clear();
+  if(activeCount + amount > MAX_ACTIVE) {
+    say('Active particle limit reached. Return some nanobots first.');
+    return;
+  }
 
-  animationProgress=0;
-  assembling=true;
-  paused=false;
+  inventory -= amount;
+  activeCount += amount;
 
-  document.getElementById('pauseBtn').textContent='PAUSE MOTION';
-  updateColours();
+  saveInventory();
+  rebuildActiveSwarm();
+  updateUI();
 
-  setMessage(`Constructing: ${name.toUpperCase()} ...`);
-  setMode('ASSEMBLING');
+  say(`${amount.toLocaleString()} nanobots withdrawn successfully.`);
 }
 
-function disperse() {
-  for(let i=0;i<particleCount;i++) {
-    const r=3+Math.random()*4;
+/* =================================
+   RETURN NANOBOTS
+================================= */
+
+function returnSwarm(amount) {
+  if(amount <= 0 || activeCount <= 0) return;
+
+  const returning = Math.min(amount,activeCount);
+
+  activeCount -= returning;
+  inventory += returning;
+
+  if(inventory > MAX_INVENTORY) {
+    inventory = MAX_INVENTORY;
+  }
+
+  saveInventory();
+  rebuildActiveSwarm();
+  updateUI();
+
+  say(`${returning.toLocaleString()} nanobots returned to storage.`);
+}
+
+function returnAll() {
+  if(activeCount === 0) {
+    say('There are no deployed nanobots to return.');
+    return;
+  }
+
+  returnSwarm(activeCount);
+}
+
+/* =================================
+   ACTIVE PARTICLE SWARM
+================================= */
+
+function rebuildActiveSwarm() {
+  if(swarm) {
+    scene.remove(swarm);
+    swarmGeometry.dispose();
+    swarmMaterial.dispose();
+    swarm = null;
+  }
+
+  if(activeCount === 0) return;
+
+  activePositions = new Float32Array(activeCount*3);
+  activeTargets = new Float32Array(activeCount*3);
+
+  const colour = getColour();
+
+  for(let i=0;i<activeCount;i++) {
+    const j=i*3;
+
+    // Begin near the storage box, then spread around the chamber.
     const theta=Math.random()*Math.PI*2;
     const phi=Math.acos(2*Math.random()-1);
+    const radius=3.5+Math.random()*2.5;
 
-    targets[i*3]=r*Math.sin(phi)*Math.cos(theta);
-    targets[i*3+1]=r*Math.cos(phi);
-    targets[i*3+2]=r*Math.sin(phi)*Math.sin(theta);
+    activePositions[j]=Math.sin(phi)*Math.cos(theta)*radius;
+    activePositions[j+1]=Math.cos(phi)*radius;
+    activePositions[j+2]=Math.sin(phi)*Math.sin(theta)*radius;
+
+    activeTargets[j]=(Math.random()-.5)*5.5;
+    activeTargets[j+1]=(Math.random()-.5)*4.5;
+    activeTargets[j+2]=(Math.random()-.5)*5.5;
   }
 
-  animationProgress=0;
-  assembling=false;
-  setMessage('Nanite swarm dispersed.');
-  setMode('DISPERSING');
+  swarmGeometry = new THREE.BufferGeometry();
+  swarmGeometry.setAttribute(
+    'position',new THREE.BufferAttribute(activePositions,3)
+  );
+
+  swarmMaterial = new THREE.PointsMaterial({
+    color:colour,
+    size:.055*particleSize,
+    transparent:true,
+    opacity:.95,
+    blending:THREE.AdditiveBlending,
+    depthWrite:false,
+    sizeAttenuation:true
+  });
+
+  swarm = new THREE.Points(swarmGeometry,swarmMaterial);
+  scene.add(swarm);
+
+  animation=0;
 }
+
+/* =================================
+   COLOURS
+================================= */
+
+function getColour() {
+  return colours[currentColour] || colours.cyan;
+}
+
+function changeColour() {
+  if(!swarmMaterial) return;
+
+  if(currentColour === 'rainbow') {
+    swarmMaterial.color.set(0xffffff);
+    const data = swarmGeometry.attributes.position;
+    const colorArray = new Float32Array(data.count*3);
+
+    for(let i=0;i<data.count;i++) {
+      const c=new THREE.Color().setHSL(i/data.count,.9,.65);
+      colorArray[i*3]=c.r;
+      colorArray[i*3+1]=c.g;
+      colorArray[i*3+2]=c.b;
+    }
+
+    swarmGeometry.setAttribute(
+      'color',new THREE.BufferAttribute(colorArray,3)
+    );
+    swarmMaterial.vertexColors=true;
+  } else {
+    swarmMaterial.vertexColors=false;
+    swarmMaterial.color.setHex(getColour());
+  }
+}
+
+/* =================================
+   UI
+================================= */
+
+function updateUI() {
+  document.getElementById('inventory').textContent =
+    inventory.toLocaleString();
+
+  document.getElementById('deployed').textContent =
+    activeCount.toLocaleString();
+
+  document.getElementById('activeCount').textContent =
+    activeCount.toLocaleString();
+
+  document.getElementById('returnButton').disabled = activeCount===0;
+  document.getElementById('returnAllButton').disabled = activeCount===0;
+
+  document.getElementById('pullButton').disabled =
+    inventory===0 || activeCount>=MAX_ACTIVE;
+
+  document.getElementById('pullButton').textContent =
+    inventory===0 ? 'VAULT EMPTY' : '↓ WITHDRAW NANOBOTS';
+}
+
+function say(text) {
+  message.textContent=text;
+}
+
+function setAmount(value) {
+  const amount=Math.max(100,Math.min(MAX_ACTIVE,Math.round(value/100)*100));
+
+  document.getElementById('amountSlider').value=amount;
+  document.getElementById('amountInput').value=amount;
+  document.getElementById('amountLabel').textContent=amount.toLocaleString();
+}
+
+document.getElementById('amountSlider').addEventListener('input',e=>{
+  setAmount(Number(e.target.value));
+});
+
+document.getElementById('amountInput').addEventListener('change',e=>{
+  setAmount(Number(e.target.value));
+});
+
+document.querySelectorAll('.preset').forEach(button=>{
+  button.addEventListener('click',()=>{
+    setAmount(Number(button.dataset.amount));
+  });
+});
+
+document.getElementById('pullButton').addEventListener('click',withdraw);
+document.getElementById('returnButton').addEventListener('click',()=>{
+  returnSwarm(Math.min(1000,activeCount));
+});
+document.getElementById('returnAllButton').addEventListener('click',returnAll);
+
+document.getElementById('colour').addEventListener('change',e=>{
+  currentColour=e.target.value;
+  changeColour();
+});
+
+document.getElementById('particleSize').addEventListener('input',e=>{
+  particleSize=Number(e.target.value);
+  document.getElementById('sizeLabel').textContent=particleSize.toFixed(1)+'x';
+
+  if(swarmMaterial) {
+    swarmMaterial.size=.055*particleSize;
+  }
+});
+
+/* =================================
+   ANIMATION
+================================= */
 
 function animate() {
   requestAnimationFrame(animate);
@@ -1113,97 +959,45 @@ function animate() {
   const delta=Math.min(clock.getDelta(),.05);
   controls.update();
 
-  if(stars) {
-    stars.rotation.y += delta*.008;
+  if(vaultParticles) {
+    vaultParticles.rotation.y+=delta*.025;
   }
 
-  if(!paused && swarm) {
-    const duration = .95 / speed;
-    animationProgress = Math.min(1,animationProgress + delta/duration);
+  if(swarm && !paused) {
+    animation=Math.min(1,animation+delta*.75);
 
-    const ease = 1 - Math.pow(1-animationProgress,3);
+    const ease=1-Math.pow(1-animation,3);
 
-    for(let i=0;i<particleCount;i++) {
+    for(let i=0;i<activeCount;i++) {
       const j=i*3;
-      positions[j] += (targets[j]-positions[j])*Math.min(1,delta*3.5*speed + ease*.015);
-      positions[j+1] += (targets[j+1]-positions[j+1])*Math.min(1,delta*3.5*speed + ease*.015);
-      positions[j+2] += (targets[j+2]-positions[j+2])*Math.min(1,delta*3.5*speed + ease*.015);
+
+      activePositions[j] +=
+        (activeTargets[j]-activePositions[j])*.035;
+
+      activePositions[j+1] +=
+        (activeTargets[j+1]-activePositions[j+1])*.035;
+
+      activePositions[j+2] +=
+        (activeTargets[j+2]-activePositions[j+2])*.035;
     }
 
-    geometry.attributes.position.needsUpdate=true;
+    swarmGeometry.attributes.position.needsUpdate=true;
 
-    if(animationProgress >= 1 && assembling) {
-      assembling=false;
-      setMessage('Assembly complete. Nanite structure stable.');
-      setMode('COMPLETE');
-    } else if(animationProgress >= 1 && !assembling) {
-      setMode('READY');
-    }
-  }
-
-  if(swarm && !paused && modeText.textContent === 'COMPLETE') {
-    swarm.rotation.y += delta*.08;
+    swarm.rotation.y+=delta*.06;
+    swarm.rotation.x=Math.sin(clock.elapsedTime*.2)*.05;
   }
 
   renderer.render(scene,camera);
 }
 
-/* ---------------------------
-   UI EVENTS
---------------------------- */
+/* =================================
+   RESIZE
+================================= */
 
-function setMessage(text) {
-  message.textContent=text;
-}
-
-function setMode(text) {
-  modeText.textContent=text;
-}
-
-document.getElementById('buildBtn').addEventListener('click',build);
-
-document.getElementById('prompt').addEventListener('keydown',e=>{
-  if(e.key==='Enter' && !e.shiftKey) {
-    e.preventDefault();
-    build();
-  }
-});
-
-document.getElementById('disperseBtn').addEventListener('click',disperse);
-
-document.getElementById('pauseBtn').addEventListener('click',()=>{
-  paused=!paused;
-  document.getElementById('pauseBtn').textContent =
-    paused ? 'RESUME MOTION' : 'PAUSE MOTION';
-  setMode(paused?'PAUSED':'RUNNING');
-});
-
-document.querySelectorAll('.example').forEach(button=>{
-  button.addEventListener('click',()=>{
-    document.getElementById('prompt').value=button.dataset.prompt;
-    build();
-  });
-});
-
-document.getElementById('quality').addEventListener('change',e=>{
-  const count=Number(e.target.value);
-  createSwarm(count);
-  build();
-});
-
-document.getElementById('colour').addEventListener('change',e=>{
-  currentColor=e.target.value;
-  updateColours();
-});
-
-document.getElementById('speed').addEventListener('input',e=>{
-  speed=Number(e.target.value);
-  document.getElementById('speedValue').textContent=speed.toFixed(1)+'x';
-});
-
-function onResize() {
+function resize() {
   camera.aspect=window.innerWidth/window.innerHeight;
   camera.updateProjectionMatrix();
+
   renderer.setSize(window.innerWidth,window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
 }
