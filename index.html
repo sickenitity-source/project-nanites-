@@ -4,196 +4,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NANOFORGE | Living Swarm</title>
+<title>NANOFORGE | Object Assembly</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: #05090e;
-  color: #dffaff;
-  font-family: "Courier New", monospace;
   min-height: 100vh;
-  overflow-x: hidden;
+  background: #050910;
+  color: #d9faff;
+  font-family: "Courier New", monospace;
+  padding: 25px 15px;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at center, #12303a44, transparent 65%),
-    linear-gradient(#0a172044 1px, transparent 1px),
-    linear-gradient(90deg, #0a172044 1px, transparent 1px);
-  background-size: auto, 35px 35px, 35px 35px;
+header { text-align: center; padding: 15px 0 25px; }
+
+h1 {
+  font-size: clamp(30px, 7vw, 52px);
+  letter-spacing: 8px;
+  color: #baf7ff;
+  text-shadow: 0 0 22px #00cfff;
 }
 
-header {
-  position: relative;
-  text-align: center;
-  padding: 35px 15px 10px;
-}
-
-.logo {
-  font-size: clamp(27px, 6vw, 48px);
-  letter-spacing: 9px;
-  color: #b9f7ff;
-  text-shadow: 0 0 20px #00d9ff99;
-}
-
-.subtitle {
-  margin-top: 10px;
+header p {
+  color: #5d9eac;
+  letter-spacing: 3px;
   font-size: 11px;
-  letter-spacing: 4px;
-  color: #5b9daa;
+  margin-top: 10px;
 }
 
-.panel {
-  position: relative;
-  max-width: 1050px;
-  margin: 15px auto;
-  padding: 15px;
-}
+main { max-width: 1000px; margin: auto; }
 
-.statusbar {
+.status {
   display: flex;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 10px;
-  color: #65aeba;
+  flex-wrap: wrap;
+  color: #72b6c3;
   font-size: 11px;
-  letter-spacing: 2px;
-  padding: 10px 5px;
-}
-
-.dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #36ffb2;
-  box-shadow: 0 0 10px #36ffb2;
-  margin-right: 8px;
+  padding: 12px 3px;
+  letter-spacing: 1px;
 }
 
 .stage {
-  position: relative;
-  width: 100%;
-  height: min(62vw, 510px);
-  min-height: 290px;
-  border: 1px solid #17434e;
+  height: min(65vw, 510px);
+  min-height: 300px;
+  background: radial-gradient(ellipse, #102b38, #050910 75%);
+  border: 1px solid #1a5667;
   border-radius: 8px;
-  background: radial-gradient(ellipse, #10232d, #05090e 75%);
   overflow: hidden;
-  box-shadow: 0 0 35px #00bcd422, inset 0 0 50px #00bcd411;
+  box-shadow: 0 0 35px #00bce522, inset 0 0 50px #00bce511;
 }
 
-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.corner {
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  border-color: #31dfff;
-  border-style: solid;
-  opacity: .7;
-}
-
-.tl {top: 8px;left: 8px;border-width: 2px 0 0 2px;}
-.tr {top: 8px;right: 8px;border-width: 2px 2px 0 0;}
-.bl {bottom: 8px;left: 8px;border-width: 0 0 2px 2px;}
-.br {bottom: 8px;right: 8px;border-width: 0 2px 2px 0;}
+canvas { width: 100%; height: 100%; display: block; }
 
 .controls {
   display: flex;
   gap: 10px;
-  margin-top: 20px;
+  margin-top: 18px;
   flex-wrap: wrap;
 }
 
 input {
   flex: 1;
   min-width: 180px;
-  padding: 16px;
-  background: #09151d;
-  border: 1px solid #1c6574;
-  color: #d9fbff;
+  background: #091720;
+  border: 1px solid #246779;
+  color: white;
+  padding: 15px;
+  font: inherit;
   outline: none;
-  font-family: inherit;
-  font-size: 15px;
   border-radius: 4px;
 }
 
-input:focus {
-  border-color: #42eaff;
-  box-shadow: 0 0 15px #00cfff33;
-}
+input:focus { border-color: #43eaff; }
 
 button {
-  padding: 15px 22px;
-  border: 1px solid #26bcd2;
-  background: #0b2833;
-  color: #b9f7ff;
+  background: #0d2935;
+  border: 1px solid #28c6df;
+  color: #c5faff;
+  padding: 13px 19px;
+  font: inherit;
   cursor: pointer;
-  font-family: inherit;
-  letter-spacing: 1px;
-  transition: .2s;
   border-radius: 4px;
 }
 
 button:hover {
-  background: #164655;
-  box-shadow: 0 0 18px #00cfff55;
+  background: #164656;
+  box-shadow: 0 0 15px #00cfff55;
 }
 
 .danger {
-  border-color: #a34f65;
-  color: #ffb5c6;
-  background: #27111a;
+  border-color: #a34e66;
+  color: #ffc1d0;
+  background: #27121b;
 }
 
 .info {
-  margin-top: 18px;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
-  color: #588c9b;
+  color: #629aa8;
   font-size: 11px;
-  letter-spacing: 1px;
+  margin-top: 13px;
 }
 
-.examples {
-  margin-top: 25px;
-  color: #689eaa;
-  font-size: 11px;
-  letter-spacing: 2px;
+.library {
+  margin-top: 30px;
+  padding: 18px;
+  border: 1px solid #183d4a;
+  background: #09141c;
+  border-radius: 7px;
 }
 
-.examples button {
-  margin: 10px 5px 0 0;
-  padding: 8px 12px;
+.library h3 {
+  font-size: 12px;
+  color: #76c7d5;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.objects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.objects button {
   font-size: 11px;
-  border-color: #24515b;
-  background: #0a151d;
+  padding: 9px 12px;
+  border-color: #24515d;
+}
+
+#message {
+  text-align: center;
+  color: #6eacba;
+  font-size: 11px;
+  margin-top: 15px;
+  min-height: 16px;
 }
 
 footer {
-  position: relative;
   text-align: center;
-  color: #315d69;
+  padding: 35px 5px 10px;
   font-size: 10px;
   letter-spacing: 3px;
-  padding: 35px 10px;
+  color: #345b66;
 }
 </style>
 </head>
@@ -201,56 +157,43 @@ footer {
 <body>
 
 <header>
-  <div class="logo">NANOFORGE</div>
-  <div class="subtitle">AUTONOMOUS PARTICLE ASSEMBLY SYSTEM</div>
+  <h1>NANOFORGE</h1>
+  <p>OBJECT RECONSTRUCTION SYSTEM</p>
 </header>
 
-<main class="panel">
+<main>
 
-  <div class="statusbar">
-    <span><i class="dot"></i> SWARM ONLINE</span>
-    <span id="state">STANDBY</span>
+  <div class="status">
+    <span>● SWARM ONLINE</span>
+    <span id="state">AWAITING COMMAND</span>
   </div>
 
   <div class="stage">
     <canvas id="screen"></canvas>
-    <div class="corner tl"></div>
-    <div class="corner tr"></div>
-    <div class="corner bl"></div>
-    <div class="corner br"></div>
   </div>
 
   <div class="controls">
-    <input
-      id="command"
-      type="text"
-      maxlength="28"
-      placeholder="Enter assembly command..."
-      autocomplete="off"
-    >
+    <input id="command" placeholder="Type an object... e.g. car, rose, dragon" maxlength="30">
     <button onclick="assemble()">ASSEMBLE</button>
     <button class="danger" onclick="dissolve()">DISSOLVE</button>
   </div>
 
   <div class="info">
-    <span id="count">NANITES: 2400</span>
-    <span id="progress">ASSEMBLY: 0%</span>
+    <span id="count">NANITES: 2600</span>
+    <span id="progress">FORMATION: 0%</span>
   </div>
 
-  <div class="examples">
-    TRY A COMMAND
-    <br>
-    <button onclick="example('NANOFORGE')">NANOFORGE</button>
-    <button onclick="example('HELLO WORLD')">HELLO WORLD</button>
-    <button onclick="example('LOVE')">LOVE</button>
-    <button onclick="example('FUTURE')">FUTURE</button>
-    <button onclick="example('SHIV')">SHIV</button>
-  </div>
+  <div id="message">Waiting for your first command...</div>
+
+  <section class="library">
+    <h3>OBJECT LIBRARY</h3>
+    <div class="objects" id="objects"></div>
+  </section>
 
 </main>
 
 <footer>
-  EVERY PARTICLE HAS A PURPOSE.
+  THOUSANDS OF PARTICLES. ONE COMMAND.
   <br><br>
   NANOFORGE SYSTEMS © 2026
 </footer>
@@ -258,49 +201,121 @@ footer {
 <script>
 const canvas = document.getElementById("screen");
 const ctx = canvas.getContext("2d");
-
 const input = document.getElementById("command");
-const state = document.getElementById("state");
-const progressText = document.getElementById("progress");
 
-let width, height;
+let W = 0, H = 0;
 let particles = [];
 let targets = [];
 let assembling = false;
-let animationFrame = 0;
+let frame = 0;
 
-const TOTAL = 2400;
+const TOTAL = 2600;
+
+// Object library: command names and their visual symbols.
+const objectLibrary = {
+  car: ["🚗", "automobile", "vehicle"],
+  truck: ["🚚", "lorry"],
+  bus: ["🚌"],
+  bicycle: ["🚲", "bike"],
+  motorcycle: ["🏍️", "motorbike"],
+  rocket: ["🚀", "spaceship"],
+  plane: ["✈️", "airplane", "aircraft"],
+  helicopter: ["🚁"],
+  boat: ["⛵", "ship"],
+  submarine: ["🛟"],
+  rose: ["🌹", "flower"],
+  sunflower: ["🌻"],
+  tree: ["🌳"],
+  cactus: ["🌵"],
+  butterfly: ["🦋"],
+  bee: ["🐝"],
+  fish: ["🐟"],
+  shark: ["🦈"],
+  whale: ["🐋"],
+  dolphin: ["🐬"],
+  cat: ["🐈"],
+  dog: ["🐕"],
+  elephant: ["🐘"],
+  lion: ["🦁"],
+  dragon: ["🐉"],
+  bird: ["🐦"],
+  house: ["🏠", "home"],
+  castle: ["🏰"],
+  building: ["🏢"],
+  lighthouse: ["🗼"],
+  mountain: ["⛰️"],
+  volcano: ["🌋"],
+  planet: ["🪐"],
+  earth: ["🌍", "world"],
+  moon: ["🌙"],
+  sun: ["☀️"],
+  star: ["⭐"],
+  heart: ["❤️"],
+  crown: ["👑"],
+  diamond: ["💎"],
+  guitar: ["🎸"],
+  piano: ["🎹"],
+  clock: ["🕒"],
+  camera: ["📷"],
+  computer: ["💻"],
+  robot: ["🤖"],
+  ghost: ["👻"],
+  skull: ["💀"],
+  pizza: ["🍕"],
+  cake: ["🎂"],
+  apple: ["🍎"],
+  coffee: ["☕"],
+  football: ["⚽"],
+  basketball: ["🏀"],
+  trophy: ["🏆"],
+  rocketship: ["🚀"]
+};
+
+// Create the library buttons.
+const libraryDiv = document.getElementById("objects");
+
+Object.keys(objectLibrary).forEach(name => {
+  const btn = document.createElement("button");
+  btn.textContent = name.toUpperCase();
+  btn.onclick = () => {
+    input.value = name;
+    assemble();
+  };
+  libraryDiv.appendChild(btn);
+});
 
 function resize() {
   const rect = canvas.getBoundingClientRect();
-  const oldWidth = width || rect.width;
-  const oldHeight = height || rect.height;
+  const oldW = W || rect.width;
+  const oldH = H || rect.height;
 
-  width = rect.width;
-  height = rect.height;
+  W = rect.width;
+  H = rect.height;
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  particles.forEach(p => {
-    p.x = p.x / oldWidth * width;
-    p.y = p.y / oldHeight * height;
-    p.tx = p.tx / oldWidth * width;
-    p.ty = p.ty / oldHeight * height;
-  });
+  if (particles.length) {
+    particles.forEach(p => {
+      p.x *= W / oldW;
+      p.y *= H / oldH;
+      p.tx *= W / oldW;
+      p.ty *= H / oldH;
+    });
+  }
 
-  if (assembling && targets.length) {
-    const command = input.value.trim() || "NANOFORGE";
-    makeTargets(command);
+  if (assembling) {
+    const name = input.value.trim().toLowerCase();
+    if (objectLibrary[name]) makeTargets(objectLibrary[name][0]);
   }
 }
 
 window.addEventListener("resize", resize);
 
-function random(min, max) {
-  return Math.random() * (max - min) + min;
+function rand(a, b) {
+  return Math.random() * (b - a) + a;
 }
 
 function createParticles() {
@@ -308,67 +323,59 @@ function createParticles() {
 
   for (let i = 0; i < TOTAL; i++) {
     particles.push({
-      x: random(0, width),
-      y: random(0, height),
-      tx: random(0, width),
-      ty: random(0, height),
+      x: rand(0, W),
+      y: rand(0, H),
+      tx: rand(0, W),
+      ty: rand(0, H),
       vx: 0,
       vy: 0,
-      size: random(0.6, 1.9),
-      phase: random(0, Math.PI * 2),
-      brightness: random(0.4, 1)
+      size: rand(0.7, 1.8),
+      phase: rand(0, Math.PI * 2)
     });
   }
 }
 
-function makeTargets(text) {
+// Turn the symbol into thousands of target positions.
+function makeTargets(symbol) {
   const off = document.createElement("canvas");
   const octx = off.getContext("2d");
 
-  off.width = Math.floor(width);
-  off.height = Math.floor(height);
+  off.width = Math.floor(W);
+  off.height = Math.floor(H);
 
-  let fontSize = Math.min(
-    110,
-    width * 0.78 / Math.max(text.length * 0.62, 1)
-  );
+  const fontSize = Math.min(W * 0.72, H * 0.85);
 
-  fontSize = Math.max(18, fontSize);
-
-  octx.font = `bold ${fontSize}px Arial`;
   octx.textAlign = "center";
   octx.textBaseline = "middle";
-  octx.fillStyle = "white";
-  octx.fillText(text, width / 2, height / 2);
+  octx.font = `${fontSize}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
 
-  const data = octx.getImageData(
-    0, 0, off.width, off.height
-  ).data;
+  octx.fillText(symbol, W / 2, H / 2);
 
+  const pixels = octx.getImageData(0, 0, off.width, off.height).data;
   const points = [];
-  const gap = 5;
 
-  for (let y = 0; y < off.height; y += gap) {
-    for (let x = 0; x < off.width; x += gap) {
+  // Sample the visible parts of the object.
+  for (let y = 0; y < H; y += 3) {
+    for (let x = 0; x < W; x += 3) {
       const index = (y * off.width + x) * 4;
 
-      if (data[index + 3] > 100) {
-        points.push({x, y});
+      if (pixels[index + 3] > 80) {
+        points.push({ x, y });
       }
     }
   }
 
-  // Distribute all nanites across the target shape.
+  if (!points.length) return false;
+
+  // Spread the particles across the object.
   targets = [];
 
   for (let i = 0; i < TOTAL; i++) {
-    const point = points[i % points.length];
-
-    const spread = random(-1.5, 1.5);
+    const point = points[Math.floor(Math.random() * points.length)];
 
     targets.push({
-      x: point.x + spread,
-      y: point.y + spread
+      x: point.x + rand(-1, 1),
+      y: point.y + rand(-1, 1)
     });
   }
 
@@ -376,39 +383,57 @@ function makeTargets(text) {
     p.tx = targets[i].x;
     p.ty = targets[i].y;
   });
+
+  return true;
 }
 
 function assemble() {
-  const text = input.value.trim();
+  const name = input.value.trim().toLowerCase();
 
-  if (!text) {
+  if (!name) {
     input.focus();
     return;
   }
 
+  const match = objectLibrary[name];
+
+  if (!match) {
+    document.getElementById("message").textContent =
+      "Object not in library yet. Try one of the available objects below.";
+    return;
+  }
+
+  const success = makeTargets(match[0]);
+
+  if (!success) {
+    document.getElementById("message").textContent =
+      "This object could not be rendered by your browser.";
+    return;
+  }
+
   assembling = true;
-  makeTargets(text.toUpperCase());
 
-  state.textContent = "ASSEMBLING: " + text.toUpperCase();
-  document.getElementById("progress").textContent =
-    "ASSEMBLY: 0%";
-}
+  document.getElementById("state").textContent =
+    "RECONSTRUCTING: " + name.toUpperCase();
 
-function example(text) {
-  input.value = text;
-  assemble();
+  document.getElementById("message").textContent =
+    "Nanites are assembling a " + name + "...";
+
+  document.getElementById("progress").textContent = "FORMATION: 0%";
 }
 
 function dissolve() {
   assembling = false;
-  state.textContent = "SWARM DISPERSING";
 
   particles.forEach(p => {
-    p.tx = random(0, width);
-    p.ty = random(0, height);
+    p.tx = rand(0, W);
+    p.ty = rand(0, H);
   });
 
-  input.value = "";
+  document.getElementById("state").textContent = "SWARM DISPERSED";
+  document.getElementById("message").textContent =
+    "Object dissolved. Nanites returning to standby.";
+  document.getElementById("progress").textContent = "FORMATION: 0%";
 }
 
 input.addEventListener("keydown", e => {
@@ -416,30 +441,28 @@ input.addEventListener("keydown", e => {
 });
 
 function animate() {
-  animationFrame++;
+  frame++;
 
-  ctx.clearRect(0, 0, width, height);
+  ctx.clearRect(0, 0, W, H);
 
-  // Subtle background glow.
+  // Background glow.
   const glow = ctx.createRadialGradient(
-    width / 2, height / 2, 5,
-    width / 2, height / 2, width * 0.6
+    W / 2, H / 2, 5,
+    W / 2, H / 2, W * 0.65
   );
 
-  glow.addColorStop(0, "#102b36");
-  glow.addColorStop(1, "#05090e");
+  glow.addColorStop(0, "#102b39");
+  glow.addColorStop(1, "#050910");
 
   ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, width, height);
+  ctx.fillRect(0, 0, W, H);
 
   let settled = 0;
 
   for (const p of particles) {
-
     const dx = p.tx - p.x;
     const dy = p.ty - p.y;
 
-    // Smooth swarm movement.
     p.vx += dx * 0.012;
     p.vy += dy * 0.012;
 
@@ -449,49 +472,35 @@ function animate() {
     p.x += p.vx;
     p.y += p.vy;
 
-    if (Math.abs(dx) < 2 && Math.abs(dy) < 2) {
-      settled++;
-    }
+    if (Math.abs(dx) < 2 && Math.abs(dy) < 2) settled++;
 
-    // Individual nanite shimmer.
-    const pulse = 0.65 +
-      Math.sin(animationFrame * 0.04 + p.phase) * 0.25;
-
-    const alpha = p.brightness * pulse;
+    const pulse = 0.7 +
+      Math.sin(frame * 0.04 + p.phase) * 0.25;
 
     ctx.beginPath();
-    ctx.fillStyle = `rgba(80,225,255,${alpha})`;
+    ctx.fillStyle = `rgba(80,225,255,${pulse})`;
     ctx.shadowBlur = 8;
     ctx.shadowColor = "#00dfff";
-
-    ctx.arc(
-      p.x,
-      p.y,
-      p.size,
-      0,
-      Math.PI * 2
-    );
-
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
     ctx.fill();
   }
 
   ctx.shadowBlur = 0;
 
-  // Fine connections between nearby nanites.
+  // Connect nearby particles while assembling.
   if (assembling) {
-    ctx.strokeStyle = "rgba(40,180,210,0.10)";
-    ctx.lineWidth = 0.5;
+    ctx.strokeStyle = "rgba(40,180,210,0.12)";
+    ctx.lineWidth = 0.6;
 
-    for (let i = 0; i < particles.length; i += 5) {
+    for (let i = 0; i < particles.length; i += 7) {
       const p = particles[i];
 
-      for (let j = i + 1; j < Math.min(i + 8, particles.length); j++) {
+      for (let j = i + 1; j < Math.min(i + 9, particles.length); j++) {
         const q = particles[j];
-
         const dx = p.x - q.x;
         const dy = p.y - q.y;
 
-        if (dx * dx + dy * dy < 75 * 75) {
+        if (dx * dx + dy * dy < 55 * 55) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
@@ -499,17 +508,15 @@ function animate() {
         }
       }
     }
-  }
 
-  const percentage = Math.round(
-    settled / particles.length * 100
-  );
+    const percent = Math.round(settled / TOTAL * 100);
 
-  if (assembling) {
-    progressText.textContent = "ASSEMBLY: " + percentage + "%";
+    document.getElementById("progress").textContent =
+      "FORMATION: " + percent + "%";
 
-    if (percentage > 95) {
-      state.textContent = "STRUCTURE FORMED";
+    if (percent > 95) {
+      document.getElementById("state").textContent =
+        "OBJECT FORMED";
     }
   }
 
