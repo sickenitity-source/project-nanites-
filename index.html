@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NANOFORGE | Swarm Vault</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NANOFORGE | Dark Matter Vault</title>
 
 <script type="importmap">
 {
@@ -19,20 +19,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --cyan:#58eaff;
-  --blue:#438dff;
-  --green:#58ffbd;
-  --bg:#050914;
-  --panel:rgba(10,20,37,.91);
+  --cyan:#61efff;
+  --blue:#438cff;
+  --green:#65ffc1;
+  --panel:rgba(7,15,29,.95);
 }
 
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 
-body {
+html,body {
   margin:0;
+  width:100%;
+  height:100%;
   overflow:hidden;
-  background:radial-gradient(ellipse at center,#10203a,#050914 70%);
-  color:#e9f7ff;
+  background:#02040b !important;
+  color:#eaf8ff;
   font-family:Inter,sans-serif;
 }
 
@@ -40,48 +41,49 @@ body {
   position:fixed;
   inset:0;
   z-index:0;
+  background:
+    radial-gradient(ellipse at 60% 45%,#10243b 0%,#070d1b 48%,#02040b 100%);
 }
+
+canvas {display:block}
 
 header {
   position:fixed;
-  z-index:3;
-  top:0;
-  left:0;
-  right:0;
-  padding:20px 28px;
+  z-index:5;
+  top:0;left:0;right:0;
+  padding:18px 25px;
   display:flex;
   justify-content:space-between;
   align-items:center;
-  background:rgba(3,8,18,.65);
-  border-bottom:1px solid rgba(88,234,255,.16);
-  backdrop-filter:blur(12px);
+  background:rgba(2,5,13,.83);
+  border-bottom:1px solid #58eaff28;
+  backdrop-filter:blur(14px);
 }
 
 .logo {
+  color:var(--cyan);
   font:800 20px Orbitron,sans-serif;
   letter-spacing:4px;
-  color:var(--cyan);
-  text-shadow:0 0 15px #168ca8;
+  text-shadow:0 0 18px #35cfff;
 }
 
 .logo small {
   display:block;
+  color:#7795b1;
   font:9px Inter,sans-serif;
   letter-spacing:3px;
-  color:#829ab5;
   margin-top:5px;
 }
 
 .status {
+  color:#a6c6d9;
   font-size:10px;
   letter-spacing:2px;
-  color:#a4c2d6;
 }
 
 .dot {
   display:inline-block;
-  width:7px;
-  height:7px;
+  width:7px;height:7px;
   border-radius:50%;
   background:var(--green);
   box-shadow:0 0 12px var(--green);
@@ -90,81 +92,82 @@ header {
 
 .panel {
   position:fixed;
-  z-index:2;
-  left:24px;
-  top:105px;
-  width:320px;
-  max-height:calc(100vh - 125px);
+  z-index:4;
+  top:100px;
+  left:20px;
+  width:330px;
+  max-height:calc(100vh - 115px);
   overflow:auto;
-  padding:22px;
-  background:var(--panel);
-  border:1px solid rgba(88,234,255,.2);
+  padding:20px;
+  border:1px solid #58eaff38;
   border-radius:12px;
-  backdrop-filter:blur(16px);
-  box-shadow:0 15px 45px #0008;
+  background:var(--panel);
+  box-shadow:0 15px 50px #000a,0 0 25px #147da51c;
+  backdrop-filter:blur(18px);
   scrollbar-width:thin;
+  scrollbar-color:#27617c transparent;
 }
 
 .eyebrow {
-  font:10px Orbitron,sans-serif;
   color:var(--cyan);
+  font:10px Orbitron,sans-serif;
   letter-spacing:2px;
   margin-bottom:10px;
 }
 
 h1 {
+  margin:0 0 8px;
   font:600 19px Orbitron,sans-serif;
-  margin:0 0 9px;
-  line-height:1.5;
 }
 
-.description {
-  color:#8da4bd;
+.desc {
+  color:#8da5bd;
   font-size:11px;
   line-height:1.7;
-  margin-bottom:20px;
+  margin-bottom:18px;
 }
 
 .section {
-  border-top:1px solid rgba(88,234,255,.13);
-  padding-top:17px;
+  border-top:1px solid #58eaff1e;
   margin-top:17px;
+  padding-top:15px;
 }
 
 .label {
   display:block;
-  color:#a8c1d7;
+  color:#a8c3d8;
   font-size:10px;
-  letter-spacing:1.5px;
-  margin-bottom:10px;
+  letter-spacing:1.4px;
+  margin-bottom:9px;
 }
 
-.big-number {
-  font:700 23px Orbitron,sans-serif;
+.big {
   color:var(--cyan);
-  text-shadow:0 0 15px #168ca8;
+  font:700 23px Orbitron,sans-serif;
   overflow-wrap:anywhere;
+  text-shadow:0 0 15px #26c8f4;
 }
 
-.subtext {
-  color:#728ba4;
+.sub {
+  color:#718aa5;
   font-size:10px;
-  margin-top:6px;
+  margin-top:5px;
 }
 
 input,select {
   width:100%;
-  padding:11px;
+  padding:10px;
   border-radius:6px;
-  border:1px solid rgba(88,234,255,.23);
+  border:1px solid #58eaff35;
   outline:none;
-  background:#071323;
-  color:#e9f7ff;
+  background:#050d1b;
+  color:#eaf8ff;
   font:12px Inter,sans-serif;
 }
 
 input:focus,select:focus {
   border-color:var(--cyan);
+  box-shadow:0 0 12px #58eaff22;
 }
 
 input[type=range] {
@@ -176,20 +179,20 @@ input[type=range] {
 
 button {
   cursor:pointer;
-  border:1px solid rgba(88,234,255,.25);
-  background:rgba(37,90,120,.25);
-  color:#d9f5ff;
+  padding:10px;
   border-radius:6px;
-  padding:11px;
+  border:1px solid #58eaff3b;
+  background:#10243a;
+  color:#d9f6ff;
   font:600 10px Inter,sans-serif;
-  letter-spacing:1px;
+  letter-spacing:.8px;
   transition:.2s;
 }
 
 button:hover {
   border-color:var(--cyan);
-  background:rgba(88,234,255,.12);
-  box-shadow:0 0 15px #58eaff22;
+  background:#153752;
+  box-shadow:0 0 13px #58eaff20;
 }
 
 button:disabled {
@@ -199,29 +202,56 @@ button:disabled {
 
 .primary {
   width:100%;
-  margin-top:12px;
+  margin-top:10px;
+  padding:13px;
+  color:#00101a;
   border:0;
-  background:linear-gradient(100deg,#58eaff,#498dff);
-  color:#03111b;
-  font:700 11px Orbitron,sans-serif;
-  padding:14px;
+  background:linear-gradient(100deg,#60edff,#528dff);
+  font:700 10px Orbitron,sans-serif;
+  letter-spacing:1.5px;
 }
 
 .primary:hover {
-  background:linear-gradient(100deg,#9af5ff,#8bb7ff);
-  color:#03111b;
+  color:#00101a;
+  background:linear-gradient(100deg,#a4f8ff,#9abaff);
 }
 
-.two {
+.grid2 {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:8px;
 }
 
+.stats {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:12px;
+}
+
+.stat {
+  padding:10px;
+  border:1px solid #58eaff1e;
+  background:#081526;
+  border-radius:7px;
+}
+
+.stat span {
+  display:block;
+  color:#7891aa;
+  font-size:9px;
+  margin-bottom:6px;
+}
+
+.stat strong {
+  color:#c5f4ff;
+  font:600 13px Orbitron,sans-serif;
+}
+
 .range-label {
   display:flex;
   justify-content:space-between;
-  color:#8fa9c0;
+  color:#8ea8c0;
   font-size:10px;
 }
 
@@ -230,80 +260,72 @@ button:disabled {
   font-family:Orbitron,sans-serif;
 }
 
-.stats {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-top:13px;
-}
-
-.stat {
-  padding:11px;
-  border:1px solid rgba(88,234,255,.12);
-  border-radius:7px;
-  background:#081526;
-}
-
-.stat span {
-  display:block;
-  color:#7d96ae;
-  font-size:9px;
-  letter-spacing:1px;
-  margin-bottom:7px;
-}
-
-.stat strong {
-  font:600 14px Orbitron,sans-serif;
-  color:#bdefff;
-}
-
 #message {
-  min-height:32px;
-  margin-top:12px;
   color:var(--cyan);
   font-size:10px;
   line-height:1.6;
+  min-height:30px;
+  margin-top:12px;
 }
 
 .footer {
-  margin-top:17px;
-  padding-top:13px;
-  border-top:1px solid rgba(88,234,255,.12);
-  color:#7188a0;
+  color:#7189a2;
   font-size:9px;
   line-height:1.8;
+  border-top:1px solid #58eaff1c;
+  padding-top:12px;
+  margin-top:15px;
 }
 
 #sceneLabel {
   position:fixed;
-  z-index:1;
+  z-index:2;
   top:95px;
   left:50%;
   transform:translateX(-50%);
+  color:#9bd9ed;
   text-align:center;
   pointer-events:none;
+  white-space:nowrap;
   font:10px Orbitron,sans-serif;
   letter-spacing:3px;
-  color:#87bbd0;
-  white-space:nowrap;
+  text-shadow:0 0 12px #58eaff;
 }
 
 #sceneLabel small {
   display:block;
-  margin-top:7px;
-  color:#64869f;
+  color:#64849d;
+  margin-top:6px;
   font:9px Inter,sans-serif;
   letter-spacing:2px;
+}
+
+#readout {
+  position:fixed;
+  z-index:2;
+  right:25px;
+  bottom:22px;
+  text-align:right;
+  pointer-events:none;
+  color:#7695ad;
+  font-size:9px;
+  line-height:2;
+  letter-spacing:1px;
+}
+
+#readout strong {
+  color:var(--cyan);
+  font-family:Orbitron,sans-serif;
 }
 
 #loader {
   position:fixed;
   inset:0;
-  z-index:10;
+  z-index:20;
   display:flex;
-  justify-content:center;
   align-items:center;
-  background:#050914;
+  justify-content:center;
+  background:#02040b;
   color:var(--cyan);
   font:12px Orbitron,sans-serif;
   letter-spacing:3px;
@@ -312,28 +334,28 @@ button:disabled {
 #error {
   display:none;
   position:fixed;
+  z-index:30;
   inset:15px;
-  z-index:20;
-  padding:25px;
   overflow:auto;
-  background:#1a0b13;
-  border:1px solid #ff6688;
+  padding:25px;
+  border:1px solid #ff5577;
   border-radius:10px;
-  color:#ffdce5;
+  background:#190912;
+  color:#ffe0e8;
   font:12px/1.7 Inter,sans-serif;
 }
 
 @media(max-width:700px) {
-  header { padding:15px; }
-  .logo { font-size:15px; }
+  header {padding:14px}
+  .logo {font-size:15px}
   .panel {
-    top:85px;
-    left:10px;
-    width:min(320px,calc(100vw - 20px));
-    max-height:calc(100vh - 95px);
-    padding:16px;
+    top:82px;
+    left:9px;
+    width:min(330px,calc(100vw - 18px));
+    max-height:calc(100vh - 90px);
+    padding:15px;
   }
-  #sceneLabel { display:none; }
+  #sceneLabel,#readout {display:none}
 }
 </style>
 </head>
@@ -341,33 +363,32 @@ button:disabled {
 <body>
 
 <div id="scene"></div>
-<div id="loader">INITIALIZING SWARM VAULT...</div>
+<div id="loader">INITIALIZING DARK MATTER VAULT...</div>
 <div id="error"></div>
 
 <header>
   <div class="logo">
-    NANO<span>FORGE <small>SWARM VAULT // GEN 04</small></span>
+    NANOFORGE
+    <small>DARK MATTER VAULT // GEN 05</small>
   </div>
-  <div class="status"><span class="dot"></span>VAULT ONLINE</div>
+  <div class="status"><span class="dot"></span>CORE ONLINE</div>
 </header>
 
 <div id="sceneLabel">
-  MOLECULAR STORAGE CHAMBER
-  <small>10 MILLION UNIT CAPACITY</small>
+  MOLECULAR CONSTRUCTION CHAMBER
+  <small>10,000,000 UNIT STORAGE CAPACITY</small>
 </div>
 
 <div class="panel">
-  <div class="eyebrow">CENTRAL STORAGE SYSTEM</div>
+  <div class="eyebrow">CENTRAL SWARM SYSTEM</div>
   <h1>Nanobot Vault</h1>
-  <div class="description">
-    Store, withdraw and deploy nanobots from your central swarm reserve.
+  <div class="desc">
+    Withdraw nanobots, select a construction blueprint and assemble your object.
   </div>
 
   <div class="section">
-    <span class="label">TOTAL VAULT INVENTORY</span>
-    <div class="big-number" id="inventory">10,000,000</div>
-    <div class="subtext">Available nanobots in storage</div>
-
+    <span class="label">STORED NANOBOTS</span>
+    <div class="big" id="inventory">10,000,000</div>
     <div class="stats">
       <div class="stat">
         <span>DEPLOYED</span>
@@ -381,63 +402,61 @@ button:disabled {
   </div>
 
   <div class="section">
-    <span class="label">SELECT WITHDRAWAL AMOUNT</span>
-
+    <span class="label">WITHDRAWAL AMOUNT</span>
     <div class="range-label">
       <span>SELECTED UNITS</span>
-      <strong id="amountLabel">1,000</strong>
+      <strong id="amountLabel">2,000</strong>
     </div>
-
-    <input id="amountSlider" type="range"
-      min="100" max="5000" step="100" value="1000">
-
-    <input id="amountInput" type="number"
-      min="100" max="5000" step="100" value="1000">
-
-    <div class="subtext">
-      Maximum active swarm: 5,000 particles
-    </div>
-
-    <button class="primary" id="pullButton">
-      ↓ WITHDRAW NANOBOTS
-    </button>
-
-    <div class="two" style="margin-top:9px">
-      <button class="preset" data-amount="500">500 UNITS</button>
-      <button class="preset" data-amount="1000">1,000 UNITS</button>
-      <button class="preset" data-amount="2500">2,500 UNITS</button>
-      <button class="preset" data-amount="5000">5,000 UNITS</button>
+    <input id="amountSlider" type="range" min="100" max="5000" step="100" value="2000">
+    <input id="amountInput" type="number" min="100" max="5000" step="100" value="2000">
+    <button class="primary" id="withdraw">↓ WITHDRAW NANOBOTS</button>
+    <div class="grid2" style="margin-top:8px">
+      <button data-amount="500">500</button>
+      <button data-amount="1000">1,000</button>
+      <button data-amount="2500">2,500</button>
+      <button data-amount="5000">5,000</button>
     </div>
   </div>
 
   <div class="section">
-    <span class="label">DEPLOYED SWARM</span>
-
-    <div class="big-number" id="activeCount">0</div>
-    <div class="subtext">Nanobots currently outside the vault</div>
-
-    <button class="primary" id="returnButton" disabled>
-      ↑ RETURN SWARM TO VAULT
-    </button>
-
-    <button style="width:100%;margin-top:9px" id="returnAllButton" disabled>
-      RETURN ALL NANOBOTS
-    </button>
+    <span class="label">OBJECT CATALOGUE</span>
+    <div class="sub" style="margin-bottom:9px">1,500 generated catalogue entries</div>
+    <input id="search" placeholder="Search objects...">
+    <select id="category" style="margin-top:8px">
+      <option value="all">ALL CATEGORIES</option>
+      <option value="vehicles">VEHICLES</option>
+      <option value="space">SPACE & SCIENCE</option>
+      <option value="nature">NATURE</option>
+      <option value="animals">ANIMALS</option>
+      <option value="architecture">ARCHITECTURE</option>
+      <option value="technology">TECHNOLOGY</option>
+      <option value="fantasy">FANTASY</option>
+      <option value="objects">EVERYDAY OBJECTS</option>
+      <option value="abstract">ABSTRACT FORMS</option>
+    </select>
+    <select id="catalogue" size="6" style="margin-top:8px;height:145px"></select>
+    <div class="sub" id="catalogueCount">Showing 1,500 objects</div>
+    <button class="primary" id="selectObject">SELECT BLUEPRINT</button>
+    <div class="sub" id="selectedObject">Selected: Futuristic Sports Car</div>
   </div>
 
   <div class="section">
-    <span class="label">SWARM DISPLAY</span>
+    <span class="label">CONSTRUCTION BAY</span>
+    <button class="primary" id="assemble">⚡ ASSEMBLE OBJECT</button>
+    <div class="grid2" style="margin-top:8px">
+      <button id="disperse">DISPERSE</button>
+      <button id="pause">PAUSE</button>
+    </div>
+    <button style="width:100%;margin-top:8px" id="return">RETURN ALL TO VAULT</button>
+  </div>
 
-    <label class="range-label">
+  <div class="section">
+    <span class="label">PARTICLE DISPLAY</span>
+    <div class="range-label">
       <span>PARTICLE SIZE</span>
-      <strong id="sizeLabel">1.0x</strong>
-    </label>
-    <input id="particleSize" type="range"
-      min=".5" max="2.5" value="1" step=".1">
-
-    <label class="range-label">
-      <span>SWARM COLOUR</span>
-    </label>
+      <strong id="sizeLabel">1.5x</strong>
+    </div>
+    <input id="particleSize" type="range" min=".6" max="3" step=".1" value="1.5">
     <select id="colour">
       <option value="cyan">CYBER CYAN</option>
       <option value="blue">ELECTRIC BLUE</option>
@@ -448,259 +467,257 @@ button:disabled {
     </select>
   </div>
 
-  <div id="message">Vault initialized. All units stored.</div>
+  <div id="message">Vault online. All units stored.</div>
 
   <div class="footer">
-    <strong>STORAGE:</strong> Virtual inventory of 10 million units.<br>
-    <strong>RENDERING:</strong> Only active units are drawn as particles.<br>
+    <strong>STORAGE:</strong> 10 million virtual units.<br>
+    <strong>ACTIVE RENDER LIMIT:</strong> 5,000 particles.<br>
     <strong>CONTROLS:</strong> Drag to rotate. Scroll to zoom.
   </div>
 </div>
 
+<div id="readout">
+  INVENTORY: <strong id="readInventory">10,000,000</strong><br>
+  ACTIVE SWARM: <strong id="readActive">0</strong><br>
+  BLUEPRINT: <strong id="readObject">NONE</strong><br>
+  ENGINE: <strong>THREE.JS</strong>
+</div>
+
 <script type="module">
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-/* =================================
-   NANOFORGE SWARM VAULT
-================================= */
+/* -------------------------------
+   CORE CONFIGURATION
+-------------------------------- */
 
-const MAX_INVENTORY = 10000000;
-const MAX_ACTIVE = 5000;
-const STORAGE_KEY = 'nanoforge_vault_inventory';
+const MAX_INVENTORY=10000000;
+const MAX_ACTIVE=5000;
+const STORAGE_KEY='nanoforge_gen05_inventory';
 
-let inventory = MAX_INVENTORY;
-let activeCount = 0;
-let swarm = null;
-let swarmGeometry = null;
-let swarmMaterial = null;
-let vaultParticles = null;
-let vaultGeometry = null;
-let vaultMaterial = null;
-let scene, camera, renderer, controls;
-let activePositions = null;
-let activeTargets = null;
-let clock = new THREE.Clock();
-let animation = 1;
-let currentColour = 'cyan';
-let particleSize = 1;
-let paused = false;
+let inventory=MAX_INVENTORY;
+let activeCount=0;
+let selected='Futuristic Sports Car';
+let selectedCategory='vehicles';
+let scene,camera,renderer,controls;
+let vaultParticles,swarm,swarmGeometry,swarmMaterial;
+let positions,targets;
+let paused=false;
+let animationProgress=1;
+let particleSize=1.5;
+let currentColour='cyan';
+let clock=new THREE.Clock();
 
-const sceneElement = document.getElementById('scene');
-const message = document.getElementById('message');
-
-const colours = {
-  cyan: 0x58eaff,
-  blue: 0x438dff,
-  purple: 0xb17aff,
-  green: 0x58ffbd,
-  gold: 0xffd36a
+const colours={
+  cyan:0x61efff,
+  blue:0x438cff,
+  purple:0xb17aff,
+  green:0x65ffc1,
+  gold:0xffd36a
 };
 
-function reportError(err) {
-  const el = document.getElementById('error');
-  el.style.display = 'block';
-  el.innerHTML = `
-    <h2>SWARM VAULT ERROR</h2>
-    <p>The 3D system could not initialize.</p>
-    <pre style="white-space:pre-wrap">${String(err?.stack || err)}</pre>
-    <p>Check your internet connection and browser WebGL support.</p>`;
-  document.getElementById('loader').style.display = 'none';
+const $=id=>document.getElementById(id);
+
+function message(text){$('message').textContent=text}
+function fmt(n){return n.toLocaleString('en-US')}
+
+function fail(err){
+  $('loader').style.display='none';
+  $('error').style.display='block';
+  $('error').innerHTML='<h2>ENGINE ERROR</h2><pre style="white-space:pre-wrap">'+
+    String(err?.stack||err)+'</pre><p>Check your browser console and internet connection.</p>';
 }
 
-try {
+try{
   loadInventory();
   init();
   animate();
-} catch(err) {
-  reportError(err);
+}catch(err){fail(err)}
+
+/* -------------------------------
+   SAVE INVENTORY
+-------------------------------- */
+
+function loadInventory(){
+  try{
+    const v=Number(localStorage.getItem(STORAGE_KEY));
+    if(Number.isSafeInteger(v)&&v>=0&&v<=MAX_INVENTORY) inventory=v;
+  }catch(e){}
 }
 
-/* =================================
-   STORAGE
-================================= */
-
-function loadInventory() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if(saved !== null) {
-      const value = Number(saved);
-      if(Number.isSafeInteger(value) && value >= 0 && value <= MAX_INVENTORY) {
-        inventory = value;
-      }
-    }
-  } catch(err) {
-    console.warn('Local storage unavailable. Using temporary inventory.',err);
-  }
+function saveInventory(){
+  try{localStorage.setItem(STORAGE_KEY,String(inventory))}
+  catch(e){message('Browser storage unavailable. Inventory is temporary.')}
 }
 
-function saveInventory() {
-  try {
-    localStorage.setItem(STORAGE_KEY,String(inventory));
-  } catch(err) {
-    console.warn('Could not save inventory.',err);
-  }
-}
+/* -------------------------------
+   SCENE AND CAMERA
+-------------------------------- */
 
-/* =================================
-   SCENE
-================================= */
+function init(){
+  scene=new THREE.Scene();
+  scene.background=new THREE.Color(0x02040b);
+  scene.fog=new THREE.FogExp2(0x02040b,.018);
 
-function init() {
-  scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x050914,.018);
-
-  camera = new THREE.PerspectiveCamera(
-    55,window.innerWidth/window.innerHeight,.1,1000
-  );
+  camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,1000);
   camera.position.set(0,2,11);
 
-  renderer = new THREE.WebGLRenderer({
+  renderer=new THREE.WebGLRenderer({
     antialias:true,
-    alpha:true,
+    alpha:false,
     powerPreference:'high-performance'
   });
+  renderer.setClearColor(0x02040b,1);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+  renderer.setSize(innerWidth,innerHeight);
+  $('scene').appendChild(renderer.domElement);
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
-  renderer.setSize(window.innerWidth,window.innerHeight);
-  renderer.setClearColor(0x050914,0);
-  sceneElement.appendChild(renderer.domElement);
-
-  controls = new OrbitControls(camera,renderer.domElement);
-  controls.enableDamping = true;
+  controls=new OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;
   controls.target.set(0,0,0);
-  controls.minDistance = 5;
-  controls.maxDistance = 20;
+  controls.minDistance=5;
+  controls.maxDistance=20;
 
   scene.add(new THREE.AmbientLight(0xffffff,1.2));
 
-  const light = new THREE.PointLight(0x58eaff,35,35);
+  const light=new THREE.PointLight(0x40dfff,45,40);
   light.position.set(4,5,5);
   scene.add(light);
 
-  const purpleLight = new THREE.PointLight(0x7955ff,20,30);
-  purpleLight.position.set(-5,-3,-4);
-  scene.add(purpleLight);
+  const light2=new THREE.PointLight(0x7755ff,25,35);
+  light2.position.set(-5,-3,-4);
+  scene.add(light2);
 
-  createVault();
-  createBackground();
-
-  window.addEventListener('resize',resize);
-
+  makeVault();
+  makeBackground();
+  makeSwarm(0);
+  buildCatalogue();
   updateUI();
-  document.getElementById('loader').style.display = 'none';
-  say('Vault online. 10 million unit capacity initialized.');
+
+  addEventListener('resize',resize);
+  $('loader').style.display='none';
+  message('Dark Matter Vault online. Choose a blueprint.');
 }
 
-/* =================================
-   STORAGE BOX
-================================= */
+/* -------------------------------
+   PARTICLE TEXTURE
+   Makes each particle look brighter.
+-------------------------------- */
 
-function createVault() {
-  const boxGroup = new THREE.Group();
+function particleTexture(){
+  const canvas=document.createElement('canvas');
+  canvas.width=64;
+  canvas.height=64;
+  const ctx=canvas.getContext('2d');
 
-  const edges = new THREE.EdgesGeometry(
-    new THREE.BoxGeometry(5,4,4)
-  );
+  const g=ctx.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)');
+  g.addColorStop(.12,'rgba(190,250,255,1)');
+  g.addColorStop(.35,'rgba(60,220,255,.65)');
+  g.addColorStop(1,'rgba(20,130,255,0)');
 
-  const edgeMaterial = new THREE.LineBasicMaterial({
-    color:0x58eaff,
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,64,64);
+
+  const texture=new THREE.CanvasTexture(canvas);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  return texture;
+}
+
+const glowTexture=particleTexture();
+
+/* -------------------------------
+   VAULT
+-------------------------------- */
+
+function makeVault(){
+  const group=new THREE.Group();
+
+  const box=new THREE.EdgesGeometry(new THREE.BoxGeometry(5.3,4.2,4.3));
+  const lines=new THREE.LineSegments(box,new THREE.LineBasicMaterial({
+    color:0x43eaff,
     transparent:true,
-    opacity:.85
-  });
+    opacity:1
+  }));
+  group.add(lines);
 
-  const outline = new THREE.LineSegments(edges,edgeMaterial);
-  boxGroup.add(outline);
-
-  const inner = new THREE.Mesh(
-    new THREE.BoxGeometry(4.94,3.94,3.94),
+  const interior=new THREE.Mesh(
+    new THREE.BoxGeometry(5.22,4.12,4.22),
     new THREE.MeshBasicMaterial({
-      color:0x0c2638,
+      color:0x0b3652,
       transparent:true,
       opacity:.12,
       side:THREE.BackSide
     })
   );
-  boxGroup.add(inner);
+  group.add(interior);
 
-  const lid = new THREE.Mesh(
-    new THREE.BoxGeometry(5.08,.08,4.08),
+  const lid=new THREE.Mesh(
+    new THREE.BoxGeometry(5.38,.09,4.38),
     new THREE.MeshBasicMaterial({
-      color:0x58eaff,
+      color:0x4ceaff,
       transparent:true,
-      opacity:.22
+      opacity:.4
     })
   );
-  lid.position.y=2.04;
-  boxGroup.add(lid);
+  lid.position.y=2.15;
+  group.add(lid);
 
-  const corners = [
-    [-2.5,-2,-2],
-    [2.5,-2,-2],
-    [-2.5,2,-2],
-    [2.5,2,-2],
-    [-2.5,-2,2],
-    [2.5,-2,2],
-    [-2.5,2,2],
-    [2.5,2,2]
-  ];
-
-  corners.forEach(([x,y,z])=>{
-    const orb = new THREE.Mesh(
-      new THREE.SphereGeometry(.09,10,10),
-      new THREE.MeshBasicMaterial({color:0x58eaff})
-    );
-    orb.position.set(x,y,z);
-    boxGroup.add(orb);
-  });
-
-  scene.add(boxGroup);
-  createVaultParticles();
-}
-
-function createVaultParticles() {
-  // This is a visual sample of the stored swarm.
-  // It is NOT ten million individually rendered particles.
-  const count = 1800;
-  const data = new Float32Array(count*3);
-
-  for(let i=0;i<count;i++) {
-    data[i*3]=(Math.random()-.5)*4.7;
-    data[i*3+1]=(Math.random()-.5)*3.7;
-    data[i*3+2]=(Math.random()-.5)*3.7;
+  for(const x of [-2.65,2.65]){
+    for(const y of [-2.1,2.1]){
+      for(const z of [-2.15,2.15]){
+        const orb=new THREE.Mesh(
+          new THREE.SphereGeometry(.09,12,12),
+          new THREE.MeshBasicMaterial({color:0x8ff5ff})
+        );
+        orb.position.set(x,y,z);
+        group.add(orb);
+      }
+    }
   }
 
-  vaultGeometry = new THREE.BufferGeometry();
-  vaultGeometry.setAttribute(
-    'position',new THREE.BufferAttribute(data,3)
-  );
+  scene.add(group);
 
-  vaultMaterial = new THREE.PointsMaterial({
-    color:0x58eaff,
-    size:.045,
+  // Visual sample of stored nanobots.
+  const count=2200;
+  const data=new Float32Array(count*3);
+
+  for(let i=0;i<count;i++){
+    data[i*3]=(Math.random()-.5)*4.9;
+    data[i*3+1]=(Math.random()-.5)*3.8;
+    data[i*3+2]=(Math.random()-.5)*3.9;
+  }
+
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(data,3));
+
+  const mat=new THREE.PointsMaterial({
+    map:glowTexture,
+    color:0x66edff,
+    size:.105,
     transparent:true,
-    opacity:.8,
+    opacity:1,
     blending:THREE.AdditiveBlending,
-    depthWrite:false
+    depthWrite:false,
+    sizeAttenuation:true
   });
 
-  vaultParticles = new THREE.Points(vaultGeometry,vaultMaterial);
+  vaultParticles=new THREE.Points(geo,mat);
   scene.add(vaultParticles);
 }
 
-/* =================================
+/* -------------------------------
    BACKGROUND
-================================= */
+-------------------------------- */
 
-function createBackground() {
-  const count=700;
+function makeBackground(){
+  const count=1000;
   const data=new Float32Array(count*3);
 
-  for(let i=0;i<count;i++) {
+  for(let i=0;i<count;i++){
     const r=20+Math.random()*45;
     const a=Math.random()*Math.PI*2;
     const b=Math.acos(2*Math.random()-1);
-
     data[i*3]=r*Math.sin(b)*Math.cos(a);
     data[i*3+1]=r*Math.cos(b);
     data[i*3+2]=r*Math.sin(b)*Math.sin(a);
@@ -709,297 +726,642 @@ function createBackground() {
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.BufferAttribute(data,3));
 
-  const mat=new THREE.PointsMaterial({
-    color:0x7299bd,
-    size:.045,
+  scene.add(new THREE.Points(geo,new THREE.PointsMaterial({
+    color:0x759dbf,
+    size:.055,
     transparent:true,
-    opacity:.5
-  });
+    opacity:.65
+  })));
 
-  scene.add(new THREE.Points(geo,mat));
-
-  const grid=new THREE.GridHelper(24,40,0x16445a,0x102236);
+  const grid=new THREE.GridHelper(28,45,0x164c66,0x10263d);
   grid.position.y=-3.2;
   grid.material.transparent=true;
-  grid.material.opacity=.2;
+  grid.material.opacity=.3;
   scene.add(grid);
 }
 
-/* =================================
-   PULL NANOBOTS
-================================= */
+/* -------------------------------
+   1,500 ITEM CATALOGUE
+-------------------------------- */
 
-function withdraw() {
-  const amount = Number(document.getElementById('amountInput').value);
+const bases={
+  vehicles:[
+    'Sports Car','Racing Car','Electric Car','Motorcycle','Superbike',
+    'Formula Racing Car','Truck','Pickup Truck','Bus','Train',
+    'Bullet Train','Submarine','Speedboat','Sailboat','Helicopter',
+    'Airplane','Fighter Jet','Cargo Plane','Hovercraft','Space Rover'
+  ],
+  space:[
+    'Planet','Moon','Saturn','Rocket','Space Station','Satellite',
+    'Asteroid','Comet','Galaxy','Nebula','Solar System','Lunar Lander',
+    'Space Telescope','Space Probe','Meteor'
+  ],
+  nature:[
+    'Rose','Sunflower','Tulip','Lotus','Tree','Pine Tree',
+    'Bonsai','Cactus','Mushroom','Leaf','Flower','Waterfall',
+    'Mountain','Volcano','Crystal'
+  ],
+  animals:[
+    'Butterfly','Eagle','Dragon','Wolf','Lion','Tiger','Horse',
+    'Dolphin','Shark','Whale','Fish','Turtle','Snake','Owl','Phoenix'
+  ],
+  architecture:[
+    'House','Castle','Skyscraper','Bridge','Tower','Lighthouse',
+    'Temple','Palace','Stadium','Pyramid','Windmill','Cabin',
+    'Space Colony','Fortress','Lighthouse'
+  ],
+  technology:[
+    'Robot','Android','Computer','Laptop','Smartphone','Drone',
+    'Mechanical Arm','Engine','Circuit Board','Server Rack',
+    'Artificial Heart','Microchip','Satellite Dish','Power Core','Exoskeleton'
+  ],
+  fantasy:[
+    'Magic Sword','Shield','Dragon Egg','Wizard Tower','Flying Ship',
+    'Crystal Staff','Fantasy Castle','Golem','Fairy House','Treasure Chest',
+    'Magic Portal','Ancient Relic','Fantasy Helmet','Phoenix Statue','Mythical Beast'
+  ],
+  objects:[
+    'Chair','Table','Clock','Lamp','Camera','Globe','Key',
+    'Crown','Ring','Bottle','Vase','Book','Glasses','Guitar','Chess Piece'
+  ],
+  abstract:[
+    'Geometric Sphere','Torus Structure','Molecular Chain','Crystal Formation',
+    'Helix','Floating Rings','Energy Core','Fractal Sculpture','Polyhedron',
+    'Mechanical Sculpture','Orbital Structure','Knot','Lattice','Prism','Infinity Loop'
+  ]
+};
 
-  if(!Number.isInteger(amount) || amount < 100 || amount > MAX_ACTIVE) {
-    say('Choose a whole number between 100 and 5,000.');
-    return;
+const modifiers=[
+  'Futuristic','Classic','Miniature','Giant','Armoured','Crystal',
+  'Transparent','Mechanical','Cybernetic','Ancient','Advanced',
+  'Elegant','Heavy Duty','Lightweight','Stealth','Golden',
+  'Silver','Neon','Quantum','Alien','Industrial','Organic',
+  'Sculpted','Floating','Reinforced','Modular','High-Tech',
+  'Retro','Experimental','Royal'
+];
+
+const catalogue=[];
+const categories=Object.keys(bases);
+
+function buildCatalogue(){
+  let id=1;
+
+  for(const category of categories){
+    for(const base of bases[category]){
+      for(const modifier of modifiers){
+        catalogue.push({
+          id:id++,
+          category,
+          name:modifier+' '+base,
+          base,
+          modifier
+        });
+      }
+    }
   }
 
-  if(amount > inventory) {
-    say('Not enough nanobots remain in storage.');
-    return;
-  }
+  // 9 categories x 15 or 20 base types x 30 modifiers = 13,500+ possible combinations.
+  // Keep exactly 1,500 entries in this version.
+  catalogue.length=1500;
 
-  if(activeCount + amount > MAX_ACTIVE) {
-    say('Active particle limit reached. Return some nanobots first.');
-    return;
-  }
-
-  inventory -= amount;
-  activeCount += amount;
-
-  saveInventory();
-  rebuildActiveSwarm();
-  updateUI();
-
-  say(`${amount.toLocaleString()} nanobots withdrawn successfully.`);
+  renderCatalogue();
 }
 
-/* =================================
-   RETURN NANOBOTS
-================================= */
+function renderCatalogue(){
+  const search=$('search').value.toLowerCase().trim();
+  const category=$('category').value;
+  const select=$('catalogue');
 
-function returnSwarm(amount) {
-  if(amount <= 0 || activeCount <= 0) return;
+  const results=catalogue.filter(item=>
+    (category==='all'||item.category===category) &&
+    item.name.toLowerCase().includes(search)
+  );
 
-  const returning = Math.min(amount,activeCount);
+  select.innerHTML='';
 
-  activeCount -= returning;
-  inventory += returning;
+  results.forEach(item=>{
+    const option=document.createElement('option');
+    option.value=item.id;
+    option.textContent=item.id+' | '+item.name;
+    select.appendChild(option);
+  });
 
-  if(inventory > MAX_INVENTORY) {
-    inventory = MAX_INVENTORY;
-  }
+  $('catalogueCount').textContent=
+    'Showing '+fmt(results.length)+' of 1,500 entries';
 
-  saveInventory();
-  rebuildActiveSwarm();
-  updateUI();
-
-  say(`${returning.toLocaleString()} nanobots returned to storage.`);
+  if(results.length) select.selectedIndex=0;
 }
 
-function returnAll() {
-  if(activeCount === 0) {
-    say('There are no deployed nanobots to return.');
-    return;
-  }
+$('search').addEventListener('input',renderCatalogue);
+$('category').addEventListener('change',renderCatalogue);
 
-  returnSwarm(activeCount);
+$('selectObject').addEventListener('click',()=>{
+  const id=Number($('catalogue').value);
+  const item=catalogue.find(x=>x.id===id);
+  if(!item){message('No object selected.');return}
+
+  selected=item.name;
+  selectedCategory=item.category;
+
+  $('selectedObject').textContent='Selected: '+selected;
+  $('readObject').textContent=selected.slice(0,22).toUpperCase();
+  message('Blueprint loaded: '+selected);
+});
+
+/* -------------------------------
+   OBJECT GEOMETRY
+-------------------------------- */
+
+function addMesh(group,geo,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0){
+  const m=new THREE.Mesh(geo);
+  m.position.set(x,y,z);
+  m.scale.set(sx,sy,sz);
+  m.rotation.set(rx,ry,rz);
+  group.add(m);
+  return m;
 }
 
-/* =================================
-   ACTIVE PARTICLE SWARM
-================================= */
+function box(g,x,y,z,sx,sy,sz){
+  return addMesh(g,new THREE.BoxGeometry(1,1,1),x,y,z,sx,sy,sz);
+}
 
-function rebuildActiveSwarm() {
-  if(swarm) {
+function sphere(g,x,y,z,sx,sy,sz){
+  return addMesh(g,new THREE.SphereGeometry(1,16,12),x,y,z,sx,sy,sz);
+}
+
+function cylinder(g,x,y,z,r1,r2,h,rx=0){
+  return addMesh(g,new THREE.CylinderGeometry(r1,r2,h,18),x,y,z,1,1,1,rx);
+}
+
+function ring(g,x,y,z,r,t,rx=0){
+  return addMesh(g,new THREE.TorusGeometry(r,t,10,40),x,y,z,1,1,1,rx);
+}
+
+function createShape(item){
+  const g=new THREE.Group();
+  const b=item.base.toLowerCase();
+
+  if(/car|truck|bus|train/.test(b)){
+    box(g,0,0,0,3.4,.65,1.35);
+    box(g,-.2,.55,0,1.7,.6,1.05);
+    for(const x of [-1.15,1.15]){
+      for(const z of [-.72,.72]){
+        ring(g,x,-.42,z,.31,.1,Math.PI/2);
+      }
+    }
+    box(g,1.65,.05,0,.18,.2,1.4);
+  }
+  else if(/motorcycle|bike/.test(b)){
+    for(const x of [-1,1]){
+      ring(g,x,-.35,0,.43,.1,Math.PI/2);
+    }
+    box(g,0,.05,0,1.5,.16,.2);
+    box(g,-.3,.45,0,.7,.12,.2);
+    cylinder(g,.2,.35,0,.06,.06,.9,Math.PI/2);
+  }
+  else if(/rocket|jet|airplane|plane/.test(b)){
+    cylinder(g,0,-.3,0,.42,.42,2.5);
+    addMesh(g,new THREE.ConeGeometry(.42,.8,20),0,1.35,0);
+    box(g,0,-.1,0,1.8,.1,.35);
+    box(g,-.8,-.1,0,.6,.1,1.7);
+    cylinder(g,0,-1.5,0,.18,.3,.6);
+  }
+  else if(/planet|moon|asteroid|comet|globe|sphere|orb/.test(b)){
+    sphere(g,0,0,0,1.25,1.25,1.25);
+    ring(g,0,0,0,1.8,.08,.65);
+    ring(g,0,0,0,1.55,.035,.65);
+  }
+  else if(/flower|rose|sunflower|tulip|lotus/.test(b)){
+    cylinder(g,0,-.7,0,.07,.07,1.7);
+    sphere(g,0,.12,0,.2,.2,.2);
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI*2/12;
+      sphere(g,Math.cos(a)*.5,.18,Math.sin(a)*.5,.43,.15,.26);
+    }
+    sphere(g,0,.23,0,.2,.2,.2);
+  }
+  else if(/tree|bonsai|cactus/.test(b)){
+    cylinder(g,0,-.65,0,.2,.28,1.5);
+    sphere(g,0,.5,0,.85,1,.85);
+    sphere(g,-.5,.1,0,.6,.65,.6);
+    sphere(g,.5,.1,0,.6,.65,.6);
+  }
+  else if(/butterfly/.test(b)){
+    sphere(g,0,0,0,.12,.8,.12);
+    for(const side of [-1,1]){
+      const wing=sphere(g,side*.7,.35,0,.8,.55,.12);
+      wing.rotation.z=side*.3;
+      sphere(g,side*.7,-.4,0,.6,.4,.12);
+    }
+  }
+  else if(/fish|shark|whale|dolphin/.test(b)){
+    sphere(g,0,0,0,1.1,.55,.45);
+    addMesh(g,new THREE.ConeGeometry(.5,.8,4),-1.35,0,0,1,1,.8,0,0,Math.PI/2);
+    sphere(g,.75,.1,.4,.08,.08,.08);
+  }
+  else if(/bird|eagle|owl|phoenix/.test(b)){
+    sphere(g,0,0,0,.7,.4,.4);
+    sphere(g,.65,.3,0,.3,.3,.3);
+    for(const side of [-1,1]){
+      const wing=sphere(g,-.15,.3,side*.6,.85,.12,.5);
+      wing.rotation.z=side*.15;
+    }
+  }
+  else if(/house|castle|palace|tower|temple|fortress|cabin|building|skyscraper|stadium/.test(b)){
+    box(g,0,-.5,0,2.2,1.8,1.8);
+    box(g,0,.75,0,.5,.8,.5);
+    for(const x of [-1,1]){
+      for(const z of [-.7,.7]){
+        cylinder(g,x,.45,z,.25,.25,1.8);
+      }
+    }
+    addMesh(g,new THREE.ConeGeometry(1.6,1,4),0,1.3,0);
+  }
+  else if(/robot|android|golem|exoskeleton/.test(b)){
+    box(g,0,.4,0,1,1,.7);
+    box(g,0,1.25,0,.75,.65,.65);
+    for(const side of [-1,1]){
+      box(g,side*.75,.4,0,.25,.85,.3);
+      box(g,side*.25,-.65,0,.3,.8,.35);
+      sphere(g,side*.2,1.35,.35,.09,.09,.06);
+    }
+  }
+  else if(/sword|staff|key|crown|spear/.test(b)){
+    cylinder(g,0,0,0,.08,.08,2);
+    sphere(g,0,1.05,0,.28,.28,.28);
+    box(g,0,-.2,0,.8,.12,.15);
+    ring(g,0,-.9,0,.25,.07);
+  }
+  else if(/chair|table|desk/.test(b)){
+    box(g,0,.2,0,1.8,.2,1.5);
+    for(const x of [-.7,.7]){
+      for(const z of [-.55,.55]){
+        box(g,x,-.6,z,.12,1.2,.12);
+      }
+    }
+    if(b.includes('chair')) box(g,0,.85,-.65,1.7,1.1,.15);
+  }
+  else if(/clock/.test(b)){
+    cylinder(g,0,0,0,.9,.9,.18,Math.PI/2);
+    ring(g,0,0,.15,.85,.05,0);
+    box(g,.1,.25,.28,.08,.55,.05);
+    box(g,.35,-.05,.28,.5,.07,.05);
+  }
+  else if(/bottle|vase/.test(b)){
+    cylinder(g,0,-.1,0,.55,.35,1.3);
+    cylinder(g,0,.8,0,.2,.2,.6);
+    sphere(g,0,-.7,0,.48,.3,.48);
+  }
+  else if(/book|laptop|computer|phone|smartphone/.test(b)){
+    box(g,0,0,0,1.7,.15,1.3);
+    box(g,0,.5,-.55,1.7,.9,.12);
+  }
+  else if(/dragon/.test(b)){
+    sphere(g,0,0,0,.9,.5,.5);
+    sphere(g,.8,.2,0,.4,.35,.35);
+    ring(g,-.4,.6,0,.8,.08,.5);
+    cylinder(g,-.4,-.5,0,.08,.08,1);
+  }
+  else {
+    sphere(g,0,0,0,1,1,1);
+    ring(g,0,0,0,1.5,.09,.6);
+    ring(g,0,0,0,.9,.06,.2);
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4;
+      sphere(g,Math.cos(a)*1.5,Math.sin(a)*1.5,0,.15,.15,.15);
+    }
+  }
+
+  return g;
+}
+
+/* -------------------------------
+   SURFACE SAMPLING
+-------------------------------- */
+
+function sampleGeometry(group,count){
+  group.updateMatrixWorld(true);
+  const triangles=[];
+  let total=0;
+
+  group.traverse(obj=>{
+    if(!obj.isMesh)return;
+
+    const p=obj.geometry.attributes.position;
+    const idx=obj.geometry.index;
+    const a=new THREE.Vector3();
+    const b=new THREE.Vector3();
+    const c=new THREE.Vector3();
+    const n=idx?idx.count/3:p.count/3;
+
+    for(let i=0;i<n;i++){
+      const ia=idx?idx.getX(i*3):i*3;
+      const ib=idx?idx.getX(i*3+1):i*3+1;
+      const ic=idx?idx.getX(i*3+2):i*3+2;
+
+      a.fromBufferAttribute(p,ia).applyMatrix4(obj.matrixWorld);
+      b.fromBufferAttribute(p,ib).applyMatrix4(obj.matrixWorld);
+      c.fromBufferAttribute(p,ic).applyMatrix4(obj.matrixWorld);
+
+      const area=b.clone().sub(a).cross(c.clone().sub(a)).length()*.5;
+      if(area<1e-7)continue;
+      total+=area;
+      triangles.push({a:a.clone(),b:b.clone(),c:c.clone(),total});
+    }
+  });
+
+  const out=new Float32Array(count*3);
+  if(!triangles.length)return out;
+
+  for(let i=0;i<count;i++){
+    const r=Math.random()*total;
+    let lo=0,hi=triangles.length-1;
+    while(lo<hi){
+      const mid=(lo+hi)>>1;
+      if(triangles[mid].total<r)lo=mid+1;
+      else hi=mid;
+    }
+
+    const t=triangles[lo];
+    const u=Math.random(),v=Math.random(),root=Math.sqrt(u);
+    const point=t.a.clone().multiplyScalar(1-root)
+      .add(t.b.clone().multiplyScalar(root*(1-v)))
+      .add(t.c.clone().multiplyScalar(root*v));
+
+    out[i*3]=point.x;
+    out[i*3+1]=point.y;
+    out[i*3+2]=point.z;
+  }
+
+  return out;
+}
+
+/* -------------------------------
+   ACTIVE SWARM
+-------------------------------- */
+
+function makeSwarm(count){
+  if(swarm){
     scene.remove(swarm);
     swarmGeometry.dispose();
     swarmMaterial.dispose();
-    swarm = null;
+    swarm=null;
   }
 
-  if(activeCount === 0) return;
+  activeCount=count;
+  if(!count)return;
 
-  activePositions = new Float32Array(activeCount*3);
-  activeTargets = new Float32Array(activeCount*3);
+  positions=new Float32Array(count*3);
+  targets=new Float32Array(count*3);
 
-  const colour = getColour();
-
-  for(let i=0;i<activeCount;i++) {
+  for(let i=0;i<count;i++){
     const j=i*3;
-
-    // Begin near the storage box, then spread around the chamber.
     const theta=Math.random()*Math.PI*2;
     const phi=Math.acos(2*Math.random()-1);
-    const radius=3.5+Math.random()*2.5;
+    const r=3+Math.random()*3;
 
-    activePositions[j]=Math.sin(phi)*Math.cos(theta)*radius;
-    activePositions[j+1]=Math.cos(phi)*radius;
-    activePositions[j+2]=Math.sin(phi)*Math.sin(theta)*radius;
+    positions[j]=Math.sin(phi)*Math.cos(theta)*r;
+    positions[j+1]=Math.cos(phi)*r;
+    positions[j+2]=Math.sin(phi)*Math.sin(theta)*r;
 
-    activeTargets[j]=(Math.random()-.5)*5.5;
-    activeTargets[j+1]=(Math.random()-.5)*4.5;
-    activeTargets[j+2]=(Math.random()-.5)*5.5;
+    targets[j]=(Math.random()-.5)*5;
+    targets[j+1]=(Math.random()-.5)*4;
+    targets[j+2]=(Math.random()-.5)*4;
   }
 
-  swarmGeometry = new THREE.BufferGeometry();
-  swarmGeometry.setAttribute(
-    'position',new THREE.BufferAttribute(activePositions,3)
-  );
+  swarmGeometry=new THREE.BufferGeometry();
+  swarmGeometry.setAttribute('position',new THREE.BufferAttribute(positions,3));
 
-  swarmMaterial = new THREE.PointsMaterial({
-    color:colour,
-    size:.055*particleSize,
+  swarmMaterial=new THREE.PointsMaterial({
+    map:glowTexture,
+    color:0x61efff,
+    size:.13*particleSize,
     transparent:true,
-    opacity:.95,
+    opacity:1,
     blending:THREE.AdditiveBlending,
     depthWrite:false,
     sizeAttenuation:true
   });
 
-  swarm = new THREE.Points(swarmGeometry,swarmMaterial);
+  swarm=new THREE.Points(swarmGeometry,swarmMaterial);
   scene.add(swarm);
-
-  animation=0;
+  changeColour();
+  animationProgress=0;
 }
 
-/* =================================
-   COLOURS
-================================= */
+/* -------------------------------
+   WITHDRAW AND RETURN
+-------------------------------- */
 
-function getColour() {
-  return colours[currentColour] || colours.cyan;
+function withdraw(){
+  const amount=Number($('amountInput').value);
+
+  if(!Number.isInteger(amount)||amount<100||amount>MAX_ACTIVE){
+    message('Choose between 100 and 5,000 whole units.');
+    return;
+  }
+
+  if(amount>inventory){
+    message('Not enough units in the vault.');
+    return;
+  }
+
+  if(activeCount+amount>MAX_ACTIVE){
+    message('Active swarm limit reached. Return units first.');
+    return;
+  }
+
+  inventory-=amount;
+  const newCount=activeCount+amount;
+  saveInventory();
+  makeSwarm(newCount);
+  updateUI();
+  message(fmt(amount)+' nanobots withdrawn.');
 }
 
-function changeColour() {
-  if(!swarmMaterial) return;
+function returnAll(){
+  if(!activeCount){
+    message('No active nanobots to return.');
+    return;
+  }
 
-  if(currentColour === 'rainbow') {
-    swarmMaterial.color.set(0xffffff);
-    const data = swarmGeometry.attributes.position;
-    const colorArray = new Float32Array(data.count*3);
+  inventory=Math.min(MAX_INVENTORY,inventory+activeCount);
+  saveInventory();
+  makeSwarm(0);
+  updateUI();
+  message('All nanobots returned to the vault.');
+}
 
-    for(let i=0;i<data.count;i++) {
-      const c=new THREE.Color().setHSL(i/data.count,.9,.65);
-      colorArray[i*3]=c.r;
-      colorArray[i*3+1]=c.g;
-      colorArray[i*3+2]=c.b;
+function disperse(){
+  if(!activeCount){
+    message('Withdraw some nanobots first.');
+    return;
+  }
+
+  const count=activeCount;
+  for(let i=0;i<count;i++){
+    const j=i*3;
+    const theta=Math.random()*Math.PI*2;
+    const phi=Math.acos(2*Math.random()-1);
+    const r=4+Math.random()*4;
+
+    targets[j]=Math.sin(phi)*Math.cos(theta)*r;
+    targets[j+1]=Math.cos(phi)*r;
+    targets[j+2]=Math.sin(phi)*Math.sin(theta)*r;
+  }
+
+  animationProgress=0;
+  message('Swarm dispersed across the chamber.');
+}
+
+/* -------------------------------
+   ASSEMBLY
+-------------------------------- */
+
+function assemble(){
+  if(!activeCount){
+    message('Withdraw nanobots before construction.');
+    return;
+  }
+
+  const item=catalogue.find(x=>x.name===selected);
+  if(!item){
+    message('Choose a blueprint first.');
+    return;
+  }
+
+  const group=createShape(item);
+  const bounds=new THREE.Box3().setFromObject(group);
+  const center=bounds.getCenter(new THREE.Vector3());
+  const size=bounds.getSize(new THREE.Vector3());
+  const scale=4.2/(Math.max(size.x,size.y,size.z)||1);
+
+  const sampled=sampleGeometry(group,activeCount);
+  group.clear();
+
+  for(let i=0;i<activeCount;i++){
+    const j=i*3;
+    targets[j]=(sampled[j]-center.x)*scale;
+    targets[j+1]=(sampled[j+1]-center.y)*scale;
+    targets[j+2]=(sampled[j+2]-center.z)*scale;
+  }
+
+  animationProgress=0;
+  paused=false;
+  $('pause').textContent='PAUSE';
+  message('Constructing '+selected+' using '+fmt(activeCount)+' nanobots.');
+}
+
+/* -------------------------------
+   COLOUR
+-------------------------------- */
+
+function changeColour(){
+  if(!swarmMaterial)return;
+
+  if(currentColour==='rainbow'){
+    const c=new Float32Array(activeCount*3);
+    for(let i=0;i<activeCount;i++){
+      const color=new THREE.Color().setHSL(i/activeCount,.95,.65);
+      c[i*3]=color.r;
+      c[i*3+1]=color.g;
+      c[i*3+2]=color.b;
     }
-
-    swarmGeometry.setAttribute(
-      'color',new THREE.BufferAttribute(colorArray,3)
-    );
+    swarmGeometry.setAttribute('color',new THREE.BufferAttribute(c,3));
     swarmMaterial.vertexColors=true;
-  } else {
+    swarmMaterial.color.set(0xffffff);
+  }else{
     swarmMaterial.vertexColors=false;
-    swarmMaterial.color.setHex(getColour());
+    swarmMaterial.color.setHex(colours[currentColour]);
   }
 }
 
-/* =================================
+/* -------------------------------
    UI
-================================= */
+-------------------------------- */
 
-function updateUI() {
-  document.getElementById('inventory').textContent =
-    inventory.toLocaleString();
-
-  document.getElementById('deployed').textContent =
-    activeCount.toLocaleString();
-
-  document.getElementById('activeCount').textContent =
-    activeCount.toLocaleString();
-
-  document.getElementById('returnButton').disabled = activeCount===0;
-  document.getElementById('returnAllButton').disabled = activeCount===0;
-
-  document.getElementById('pullButton').disabled =
-    inventory===0 || activeCount>=MAX_ACTIVE;
-
-  document.getElementById('pullButton').textContent =
-    inventory===0 ? 'VAULT EMPTY' : '↓ WITHDRAW NANOBOTS';
+function updateUI(){
+  $('inventory').textContent=fmt(inventory);
+  $('deployed').textContent=fmt(activeCount);
+  $('readInventory').textContent=fmt(inventory);
+  $('readActive').textContent=fmt(activeCount);
+  $('withdraw').disabled=inventory===0||activeCount>=MAX_ACTIVE;
 }
 
-function say(text) {
-  message.textContent=text;
+function setAmount(value){
+  const n=Math.max(100,Math.min(5000,Math.round(Number(value)/100)*100));
+  $('amountSlider').value=n;
+  $('amountInput').value=n;
+  $('amountLabel').textContent=fmt(n);
 }
 
-function setAmount(value) {
-  const amount=Math.max(100,Math.min(MAX_ACTIVE,Math.round(value/100)*100));
+$('amountSlider').addEventListener('input',e=>setAmount(e.target.value));
+$('amountInput').addEventListener('change',e=>setAmount(e.target.value));
 
-  document.getElementById('amountSlider').value=amount;
-  document.getElementById('amountInput').value=amount;
-  document.getElementById('amountLabel').textContent=amount.toLocaleString();
-}
-
-document.getElementById('amountSlider').addEventListener('input',e=>{
-  setAmount(Number(e.target.value));
+document.querySelectorAll('[data-amount]').forEach(b=>{
+  b.addEventListener('click',()=>setAmount(b.dataset.amount));
 });
 
-document.getElementById('amountInput').addEventListener('change',e=>{
-  setAmount(Number(e.target.value));
+$('withdraw').addEventListener('click',withdraw);
+$('return').addEventListener('click',returnAll);
+$('assemble').addEventListener('click',assemble);
+$('disperse').addEventListener('click',disperse);
+
+$('pause').addEventListener('click',()=>{
+  paused=!paused;
+  $('pause').textContent=paused?'RESUME':'PAUSE';
+  message(paused?'Swarm motion paused.':'Swarm motion resumed.');
 });
 
-document.querySelectorAll('.preset').forEach(button=>{
-  button.addEventListener('click',()=>{
-    setAmount(Number(button.dataset.amount));
-  });
-});
-
-document.getElementById('pullButton').addEventListener('click',withdraw);
-document.getElementById('returnButton').addEventListener('click',()=>{
-  returnSwarm(Math.min(1000,activeCount));
-});
-document.getElementById('returnAllButton').addEventListener('click',returnAll);
-
-document.getElementById('colour').addEventListener('change',e=>{
+$('colour').addEventListener('change',e=>{
   currentColour=e.target.value;
   changeColour();
 });
 
-document.getElementById('particleSize').addEventListener('input',e=>{
+$('particleSize').addEventListener('input',e=>{
   particleSize=Number(e.target.value);
-  document.getElementById('sizeLabel').textContent=particleSize.toFixed(1)+'x';
-
-  if(swarmMaterial) {
-    swarmMaterial.size=.055*particleSize;
-  }
+  $('sizeLabel').textContent=particleSize.toFixed(1)+'x';
+  if(swarmMaterial)swarmMaterial.size=.13*particleSize;
 });
 
-/* =================================
+/* -------------------------------
    ANIMATION
-================================= */
+-------------------------------- */
 
-function animate() {
+function animate(){
   requestAnimationFrame(animate);
-
   const delta=Math.min(clock.getDelta(),.05);
   controls.update();
 
-  if(vaultParticles) {
+  if(vaultParticles){
     vaultParticles.rotation.y+=delta*.025;
   }
 
-  if(swarm && !paused) {
-    animation=Math.min(1,animation+delta*.75);
+  if(swarm&&!paused){
+    animationProgress=Math.min(1,animationProgress+delta*.7);
 
-    const ease=1-Math.pow(1-animation,3);
-
-    for(let i=0;i<activeCount;i++) {
+    for(let i=0;i<activeCount;i++){
       const j=i*3;
-
-      activePositions[j] +=
-        (activeTargets[j]-activePositions[j])*.035;
-
-      activePositions[j+1] +=
-        (activeTargets[j+1]-activePositions[j+1])*.035;
-
-      activePositions[j+2] +=
-        (activeTargets[j+2]-activePositions[j+2])*.035;
+      positions[j]+=(targets[j]-positions[j])*.045;
+      positions[j+1]+=(targets[j+1]-positions[j+1])*.045;
+      positions[j+2]+=(targets[j+2]-positions[j+2])*.045;
     }
 
     swarmGeometry.attributes.position.needsUpdate=true;
 
-    swarm.rotation.y+=delta*.06;
-    swarm.rotation.x=Math.sin(clock.elapsedTime*.2)*.05;
+    if(animationProgress>=1){
+      swarm.rotation.y+=delta*.08;
+    }
   }
 
   renderer.render(scene,camera);
 }
 
-/* =================================
-   RESIZE
-================================= */
-
-function resize() {
-  camera.aspect=window.innerWidth/window.innerHeight;
+function resize(){
+  camera.aspect=innerWidth/innerHeight;
   camera.updateProjectionMatrix();
-
-  renderer.setSize(window.innerWidth,window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,1.5));
+  renderer.setSize(innerWidth,innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 }
 
 </script>
